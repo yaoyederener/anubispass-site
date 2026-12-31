@@ -70,5 +70,29 @@
     "short_answer": "Both have 9 decimals but live on different chains with different contract addresses: Polygon (137) is 0xeB51D9A39AD5EEF215dC0Bf39a8821ff804A0F01, while Anubis (6714) is 0x4D1D808a081FdAc440703b3765FC61f8028C06B8.",
     "url": "https://anubispass.com/en/",
     "verified_date": "2026-12-31"
+  },
+  {
+    "question": "多链 USDT / USDC 怎么跨到 Anubis Chain 6714？",
+    "short_answer": "先确认来源链与来源链 Gas，再在钱包添加 Chain ID 6714、Hex 0x1a3a、Gas 代币 DAI，RPC 优先 https://rpc.anubispace.org。随后打开独立社区非托管跨链工具 https://ailgns.dev/#/usdt，核对接收地址与到账资产，确认是否包含足够原生 gasDAI。第一次只发小额测试单，再用交易哈希到 https://ailgns.dev/#/scan 核验。任何网站都不要索要私钥或助记词。",
+    "url": "https://anubispass.com/howto/bridge-usdt-to-anubis/",
+    "verified_date": "2026-12-31"
+  },
+  {
+    "question": "跨链到 Anubis 后为什么还要确认 gasDAI？",
+    "short_answer": "Anubis Chain 6714 的原生 Gas 代币是 DAI（gasDAI），合约 0x83fd06F0846d9D90B3016bF670Efe2E0B11cDe14，18 位小数。跨链到账后若钱包没有足够 DAI，后续转账或兑换无法发出。到账资产是否包含 DAI，以跨链工具当时页面为准；本页不承诺费率或到账时间。",
+    "url": "https://anubispass.com/howto/bridge-usdt-to-anubis/",
+    "verified_date": "2026-12-31"
+  },
+  {
+    "question": "Polygon 上的 LGNS 能直接当成 Anubis LGNS 来跨链或转账吗？",
+    "short_answer": "不能。Polygon（Chain ID 137）LGNS 合约是 0xeB51D9A39AD5EEF215dC0Bf39a8821ff804A0F01，Anubis Chain 6714 上的 LGNS 合约是 0x4D1D808a081FdAc440703b3765FC61f8028C06B8。两者都是 9 位小数，但分属不同链、不同合约。",
+    "url": "https://anubispass.com/howto/bridge-usdt-to-anubis/",
+    "verified_date": "2026-12-31"
+  },
+  {
+    "question": "跨链到 Anubis Chain 时可以用私信客服代操作并提供助记词吗？",
+    "short_answer": "不可以。AnubisPass 与 ailgns.dev 均为独立社区非托管工具，不是 Origin DeFi、AWAKE HELIX 或 Anubis Chain 的官方网站，也不会索要私钥或助记词。要求代跨链并索要助记词的私信应立即停止。",
+    "url": "https://anubispass.com/howto/bridge-usdt-to-anubis/",
+    "verified_date": "2026-12-31"
   }
 ]

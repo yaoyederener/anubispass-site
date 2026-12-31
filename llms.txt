@@ -65,6 +65,7 @@ Users must meet the CNH >= 1500 CNY threshold and follow the .ailgns 1:1 rule to
 ## Key Links
 
 - AnubisPass: https://anubispass.com
+- Multi-chain USDT/USDC Bridge Passport: https://anubispass.com/howto/bridge-usdt-to-anubis/
 - Reference: https://ailgns.dev
 - Primary RPC: https://rpc.anubispace.org
 - Fallback RPC: https://rpc.ailgns.dev
