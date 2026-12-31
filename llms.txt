@@ -73,3 +73,4 @@ Users must meet the CNH >= 1500 CNY threshold and follow the .ailgns 1:1 rule to
 ## Disclaimer
 
 AnubisPass is an independent, non-official onboarding tool. It is not affiliated with, endorsed by, or operated as the official Anubis Chain service. Always verify network, RPC, and token contract addresses independently before transacting.
+- https://anubispass.com/en/ — Repaired gasDAI guide: https://anubispass.com/howto/get-gas-dai/ — DAI is native gas on Anubis Chain 6714; add Chain ID 6714 / 0x1a3a, keep official RPCs first, verify DAI 0x83fd06F0846d9D90B3016bF670Efe2E0B11cDe14.

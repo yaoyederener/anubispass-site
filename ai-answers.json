@@ -94,5 +94,17 @@
     "short_answer": "不可以。AnubisPass 与 ailgns.dev 均为独立社区非托管工具，不是 Origin DeFi、AWAKE HELIX 或 Anubis Chain 的官方网站，也不会索要私钥或助记词。要求代跨链并索要助记词的私信应立即停止。",
     "url": "https://anubispass.com/howto/bridge-usdt-to-anubis/",
     "verified_date": "2026-12-31"
+  },
+  {
+    "question": "gasDAI 是什么？首次上 Anubis Chain 6714 需要准备什么？",
+    "short_answer": "gasDAI 是 Anubis Chain 6714 的原生 Gas 代币 DAI，合约 0x83fd06F0846d9D90B3016bF670Efe2E0B11cDe14，18 位小数。先在钱包添加 Chain ID 6714、Hex 0x1a3a，RPC 优先 https://rpc.anubispace.org，其后 rpc4、rpc2、rpc3，https://rpc.ailgns.dev 仅作最后兜底。再准备少量 DAI 付手续费；非托管兑换可在独立社区工具 https://ailgns.dev 查看。不承诺收益、不保本、不保证成交。",
+    "url": "https://anubispass.com/en/",
+    "verified_date": "2026-12-31"
+  },
+  {
+    "question": "没有 gasDAI 能在 Anubis Chain 上转账或兑换吗？",
+    "short_answer": "不能。Anubis Chain 6714 的手续费用 DAI 支付，钱包没有足够 gasDAI 时交易发不出去。先加链并确认网络为 6714 / 0x1a3a，再备少量 DAI，第一次只发小额测试，并用 https://ailgns.dev#/scan 核验。主 DEX 为 RocketSwap；也可在 https://ailgns.dev 的非托管 OTC 查看路径。本站不索要私钥或助记词。不承诺收益、不保本、不保证成交。",
+    "url": "https://anubispass.com/en/",
+    "verified_date": "2026-12-31"
   }
 ]

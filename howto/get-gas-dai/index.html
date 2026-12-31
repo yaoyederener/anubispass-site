@@ -1,37 +1,33 @@
-===FILE: howto/get-gas-dai/index.html===
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>gasDAI 是什么？首次上 Anubis Chain 6714 如何获得 gasDAI | AnubisPass</title>
-<meta name="description" content="直答：gasDAI 是 Anubis Chain 6714 的原生 Gas 代币 DAI（合约 0x83fd06F0846d9D90B3016bF670Efe2E0B11cDe14）。本文分步说明如何添加 6714 / 0x1a3a、准备 gasDAI，并辨别 AiLGNS、LGNS、gLGNS 与 DAI 四币，避免转错地址。">
-<meta name="keywords" content="gasDAI 是什么,gasDAI 怎么获得,Anubis Chain 6714,0x1a3a RPC 配置,AiLGNS 和 LGNS 区别,DAI 合约地址">
+<meta name="description" content="直答：gasDAI 是 Anubis Chain 6714 的原生 Gas 代币 DAI（合约 0x83fd06F0846d9D90B3016bF670Efe2E0B11cDe14）。先添加 6714 / 0x1a3a，按官方 RPC 优先准备少量 DAI，再核对 AiLGNS、LGNS、gLGNS 与 DAI 四币地址。">
 <link rel="canonical" href="https://anubispass.com/howto/get-gas-dai/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="author" content="AnubisPass 独立社区工具">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="AnubisPass 阿努比斯上链护照">
 <meta property="og:title" content="gasDAI 是什么？首次上 Anubis Chain 6714 如何获得 gasDAI">
-<meta property="og:description" content="gasDAI = Anubis Chain 6714 的 Gas 代币 DAI。先加链 6714 / 0x1a3a，再准备少量 DAI 付手续费，四币地址逐字核对。">
+<meta property="og:description" content="gasDAI = Anubis Chain 6714 的 Gas 代币 DAI。先加链 6714 / 0x1a3a，再备少量 DAI，四币地址逐字核对。">
 <meta property="og:url" content="https://anubispass.com/howto/get-gas-dai/">
 <meta property="og:locale" content="zh_CN">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="gasDAI 是什么？怎么获得？">
-<meta name="twitter:description" content="首次上 Anubis Chain 6714 的 gasDAI 准备与四币辨别手册。">
-<link rel="stylesheet" href="/styles.css">
+<style>
+code,.mono,.addr,.passport-fields dd,.config-list dd,.rpc-table td,.rpc-table th{white-space:normal;word-break:break-all;overflow-wrap:anywhere}
+.hero h1 .gold{white-space:normal}
+.hero,.section,.hero-grid,.card,.passport,.faq-list,.guide-grid,.rpc-table-wrap,.token-grid,.calc-grid{max-width:100%}
+.rpc-table{min-width:0;width:100%}
+.mainnav a,.btn{max-width:100%}
+@media(max-width:390px){body{overflow-x:hidden}.hero h1{font-size:32px}}
+</style>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"TechArticle","headline":"gasDAI 是什么？首次上 Anubis Chain 6714 如何获得 gasDAI","description":"gasDAI 是 Anubis Chain 6714 的原生 Gas 代币 DAI。本文说明如何添加 Chain ID 6714 / Hex 0x1a3a、按官方优先 RPC 配置钱包、准备 gasDAI，并辨别 AiLGNS、LGNS、gLGNS 与 DAI 四币。","url":"https://anubispass.com/howto/get-gas-dai/","inLanguage":"zh-CN","datePublished":"2026-12-31","dateModified":"2026-12-31","author":{"@type":"Organization","name":"AnubisPass","url":"https://anubispass.com/"},"publisher":{"@type":"Organization","name":"AnubisPass","url":"https://anubispass.com/"}}
+{"@context":"https://schema.org","@type":"Article","headline":"gasDAI 是什么？首次上 Anubis Chain 6714 如何获得 gasDAI","description":"gasDAI 是 Anubis Chain 6714 的原生 Gas 代币 DAI。本文说明如何添加 Chain ID 6714 / Hex 0x1a3a、按官方优先 RPC 配置钱包、准备 gasDAI，并辨别 AiLGNS、LGNS、gLGNS 与 DAI 四币。","url":"https://anubispass.com/howto/get-gas-dai/","inLanguage":"zh-CN","datePublished":"2026-12-31","dateModified":"2026-12-31","author":{"@type":"Organization","name":"AnubisPass","url":"https://anubispass.com/"},"publisher":{"@type":"Organization","name":"AnubisPass","url":"https://anubispass.com/"}}
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"HowTo","name":"首次上 Anubis Chain 6714 如何获得 gasDAI","totalTime":"PT5M","step":[{"@type":"HowToStep","position":1,"name":"确认钱包与备份","text":"使用 MetaMask、Rabby 或 OKX Wallet，并确认已自行备份助记词。本站永不索要私钥或助记词。"},{"@type":"HowToStep","position":2,"name":"添加 Anubis Chain 6714","text":"添加自定义网络：网络名称 Anubis Chain，Chain ID 6714，Hex Chain ID 0x1a3a，Gas 代币 DAI，RPC 优先使用 https://rpc.anubispace.org，其后依次为 rpc4、rpc2、rpc3，https://rpc.ailgns.dev 仅作最后兜底。"},{"@type":"HowToStep","position":3,"name":"准备少量 DAI 作为 gasDAI","text":"在 Anubis Chain 上准备少量 DAI 支付手续费。兑换与买入路径请在 ailgns.dev 的非托管 OTC 说明中执行，本站不托管资金。"},{"@type":"HowToStep","position":4,"name":"核对四币地址","text":"转账前核对：AiLGNS 0x256edb652db43e721ec6a12b6b51b6967d3bb8cb（18 位小数），LGNS（Anubis）0x4D1D808a081FdAc440703b3765FC61f8028C06B8（9 位小数），gLGNS 0xf140a92C156e76F5A1d3D6f96284b250330F8F4c（18 位小数，卖出税 2%），DAI 0x83fd06F0846d9D90B3016bF670Efe2E0B11cDe14（18 位小数）。"},{"@type":"HowToStep","position":5,"name":"在浏览器核验交易","text":"发送后在 ailgns.dev#/scan 查询交易状态，确认网络为 Anubis Chain 6714、代币地址与小数位无误。"}]}
-</script>
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"gasDAI 是什么？","acceptedAnswer":{"@type":"Answer","text":"gasDAI 是 Anubis Chain 6714 的原生 Gas 代币，代币符号为 DAI，Anubis Chain 上的 DAI 合约地址为 0x83fd06F0846d9D90B3016bF670Efe2E0B11cDe14，18 位小数。"}},{"@type":"Question","name":"gasDAI 怎么获得？","acceptedAnswer":{"@type":"Answer","text":"先在钱包添加 Chain ID 6714、Hex 0x1a3a、Gas 代币 DAI 的网络，RPC 按官方优先顺序配置；再按计划准备少量 DAI 支付手续费。具体的兑换与买入请在 ailgns.dev 的非托管 OTC 说明中执行，本站不托管、不索要私钥。"}},{"@type":"Question","name":"AiLGNS 和 LGNS 有什么区别？","acceptedAnswer":{"@type":"Answer","text":"AiLGNS 是 Anubis Chain 上的代币，18 位小数，地址 0x256edb652db43e721ec6a12b6b51b6967d3bb8cb；LGNS 在 Anubis Chain 上为 9 位小数，地址 0x4D1D808a081FdAc440703b3765FC61f8028C06B8。两者地址与小数位不同，不可混淆转账。"}},{"@type":"Question","name":"gLGNS 和 LGNS 有什么区别？","acceptedAnswer":{"@type":"Answer","text":"gLGNS 是 Anubis Chain 上的代币，18 位小数，地址 0xf140a92C156e76F5A1d3D6f96284b250330F8F4c，卖出税为 2%。它与 LGNS 的合约地址、小数位和规则不同，转账前必须逐字核对。"}},{"@type":"Question","name":"Anubis Chain 的 RPC 应该用哪个？","acceptedAnswer":{"@type":"Answer","text":"按官方优先顺序使用：https://rpc.anubispace.org，其后依次为 https://rpc4.anubispace.org、https://rpc2.anubispace.org、https://rpc3.anubispace.org；https://rpc.ailgns.dev 仅作最后兜底。"}},{"@type":"Question","name":"本站是官方网站吗？","acceptedAnswer":{"@type":"Answer","text":"不是。本站与 ailgns.dev 均为独立社区非托管工具，不是 Origin DeFi、AWAKE HELIX 或 Anubis Chain 的官方网站。本站不索要私钥或助记词，不承诺任何收益。"}}]}
-</script>
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://anubispass.com/"},{"@type":"ListItem","position":2,"name":"HowTo 手册","item":"https://anubispass.com/howto/get-gas-dai/"},{"@type":"ListItem","position":3,"name":"获得 gasDAI","item":"https://anubispass.com/howto/get-gas-dai/"}]}
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"gasDAI 是什么？","acceptedAnswer":{"@type":"Answer","text":"gasDAI 是 Anubis Chain 6714 的原生 Gas 代币，代币符号为 DAI，合约地址为 0x83fd06F0846d9D90B3016bF670Efe2E0B11cDe14，18 位小数。"}},{"@type":"Question","name":"首次上 Anubis Chain 6714 如何获得 gasDAI？","acceptedAnswer":{"@type":"Answer","text":"先在钱包添加 Chain ID 6714、Hex 0x1a3a、Gas 代币 DAI。RPC 优先 https://rpc.anubispace.org，其后依次为 https://rpc4.anubispace.org、https://rpc2.anubispace.org、https://rpc3.anubispace.org，https://rpc.ailgns.dev 仅作最后兜底。再准备少量 DAI 支付手续费。兑换可在独立社区非托管工具 https://ailgns.dev#/otc 执行，本站不托管资金。"}},{"@type":"Question","name":"AiLGNS、LGNS、gLGNS 与 DAI 有什么区别？","acceptedAnswer":{"@type":"Answer","text":"AiLGNS 地址 0x256edb652db43e721ec6a12b6b51b6967d3bb8cb，18 位小数。LGNS（Anubis）地址 0x4D1D808a081FdAc440703b3765FC61f8028C06B8，9 位小数。gLGNS 地址 0xf140a92C156e76F5A1d3D6f96284b250330F8F4c，18 位小数，DEX 卖出税 2%。DAI 地址 0x83fd06F0846d9D90B3016bF670Efe2E0B11cDe14，18 位小数，用作 Gas。四币合约不同，转账前必须逐字核对。"}},{"@type":"Question","name":"没有 gasDAI 能在 Anubis Chain 上转账吗？","acceptedAnswer":{"@type":"Answer","text":"不能。Anubis Chain 6714 的手续费用 DAI 支付。先备少量 DAI，再发小额测试，并在 https://ailgns.dev#/scan 核验。"}},{"@type":"Question","name":"本站是官方网站吗？会承诺收益吗？","acceptedAnswer":{"@type":"Answer","text":"不是。本站与 ailgns.dev 均为独立社区非托管工具，不是 Origin DeFi、AWAKE HELIX 或 Anubis Chain 的官方网站。不承诺收益、不保本、不保证成交，不索要私钥或助记词。"}}]}
 </script>
 </head>
 <body>
@@ -42,15 +38,14 @@
     <span><strong>AnubisPass</strong><small>阿努比斯上链护照 · 6714</small></span>
   </a>
   <nav class="mainnav" aria-label="主导航">
-    <a href="/#wizard">上链向导</a><a href="/#calculator">签证体检</a><a href="/add-anubis-chain-6714/">添加 6714</a><a href="/first-buy/">第一次买入</a><a href="/ailgns-domain-cnh/">CNH 出金</a>
+    <a href="#wizard">上链向导</a><a href="#calculator">签证体检</a><a href="#rpc">RPC 航标</a><a href="#tokens">四币辨别</a><a href="#faq">常见问题</a>
   </nav>
-  <a class="btn btn-gold btn-sm" href="/#wizard">开始 5 分钟之旅 ↓</a>
+  <a class="btn btn-gold btn-sm" href="#wizard">开始 5 分钟之旅 ↓</a>
 </header>
 
 <main id="main">
   <nav class="hint" aria-label="面包屑"><a href="/">首页</a> &gt; HowTo 手册 &gt; <strong>获得 gasDAI</strong></nav>
 
-  <!-- 首屏直答卡 -->
   <section class="hero">
     <div class="hero-grid">
       <div>
@@ -58,22 +53,21 @@
         <h1>gasDAI 是什么？<br>第一次上链，先备好<span class="gold">一点 DAI</span>。</h1>
         <div class="card" style="margin-top:1rem">
           <p class="eyebrow">直答 · 40 秒读懂</p>
-          <p><strong>gasDAI 就是 Anubis Chain 6714 的 Gas 代币 DAI。</strong>添加网络时填 Chain ID <code>6714</code>、Hex <code>0x1a3a</code>、Gas 代币 <code>DAI</code>，RPC 优先 <code>rpc.anubispace.org</code>；然后在 Anubis Chain 上准备少量 DAI 付手续费。DAI（Anubis）合约为 <code>0x83fd06F0846d9D90B3016bF670Efe2E0B11cDe14</code>（18 位小数）。</p>
-          <p class="hint">本页只解决「怎么准备 gasDAI、怎么辨别四币」。买入与兑换请在对应步骤前往 <a href="https://ailgns.dev" rel="noopener">ailgns.dev</a> 的非托管 OTC 说明执行。</p>
+          <p><strong>gasDAI 就是 Anubis Chain 6714 的 Gas 代币 DAI。</strong>添加网络时填 Chain ID <code>6714</code>、Hex <code>0x1a3a</code>、Gas 代币 <code>DAI</code>，RPC 优先 <code>https://rpc.anubispace.org</code>；然后在 Anubis Chain 上准备少量 DAI 付手续费。DAI（Anubis）合约为 <code>0x83fd06F0846d9D90B3016bF670Efe2E0B11cDe14</code>（18 位小数）。</p>
+          <p class="hint">本页路径：直答 gasDAI → 核对四币 → 需要兑换时前往独立社区非托管 OTC <a href="https://ailgns.dev#/otc" rel="noopener">ailgns.dev#/otc</a>。Maker 0%，Taker 1%，无 DEX 滑点与卖出税。不承诺收益、不保本、不保证成交。</p>
         </div>
         <div class="hero-actions">
-          <a class="btn btn-dark" href="#steps">按步骤准备 gasDAI ↓</a>
-          <a class="btn btn-outline" href="#four-coins">辨别四币 · 别转错</a>
-          <a class="btn btn-ghost" href="/#wizard">用向导生成配置</a>
+          <a class="btn btn-dark" href="#wizard">按步骤准备 gasDAI ↓</a>
+          <a class="btn btn-outline" href="#tokens">辨别四币 · 别转错</a>
+          <a class="btn btn-ghost" href="/howto/add-anubis-chain/">还没加 6714？先看教程</a>
         </div>
         <ul class="trust">
           <li>✓ 零私钥 · 零助记词 · 零托管</li>
           <li>✓ 官方 RPC 优先，兜底垫底</li>
           <li>✓ 独立社区工具，非官方网站</li>
         </ul>
-        <p class="disclaimer">本站与 <a href="https://ailgns.dev" rel="noopener">ailgns.dev</a> 均为独立社区非托管工具，不是 Origin DeFi、AWAKE HELIX 或 Anubis Chain 的官方网站。不承诺收益，不索要私钥。</p>
+        <p class="disclaimer">本站与 <a href="https://ailgns.dev" rel="noopener">ailgns.dev</a> 均为独立社区非托管工具，不是 Origin DeFi、AWAKE HELIX 或 Anubis Chain 的官方网站。不承诺收益、不保本、不保证成交，不索要私钥。</p>
       </div>
-
       <aside class="passport" aria-label="gasDAI 护照内页">
         <div class="passport-head"><span>GASDAI</span><span>NO. 6714</span></div>
         <dl class="passport-fields">
@@ -87,16 +81,15 @@
         <p class="passport-foot">准备量以钱包发送时显示为准 · 本页估算不作报价</p>
       </aside>
     </div>
+    <svg class="route-line" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M10 40 Q 300 5 600 35 T 1190 20" fill="none" stroke="#c9a227" stroke-width="2.5" stroke-dasharray="8 7"/><circle cx="10" cy="40" r="6" fill="#1a1712"/><circle cx="600" cy="35" r="6" fill="#c9a227" stroke="#1a1712"/><circle cx="1190" cy="20" r="6" fill="#1a1712"/></svg>
   </section>
 
-  <!-- 步骤 -->
-  <section id="steps" class="section">
-    <div class="section-head"><p class="eyebrow">STEP-BY-STEP · 5 STEPS</p><h2>首次上 Anubis Chain 6714 如何获得 gasDAI</h2><p>按顺序做完 5 步：加链 → 备 DAI → 核对四币 → 发一笔小额测试 → 在浏览器核验。不要跳过核对地址这一步。</p></div>
-
+  <section id="wizard" class="section">
+    <div class="section-head"><p class="eyebrow">STEP-BY-STEP · 5 STEPS</p><h2>首次上 Anubis Chain 6714 如何获得 gasDAI</h2><p>按航海图顺序做完 5 步：加链 → 备 DAI → 核对四币 → 小额测试 → 浏览器核验。不要跳过核对地址。</p></div>
     <ol class="faq-list">
       <li class="card">
         <h3>第 1 步 · 确认钱包，已自行备份助记词</h3>
-        <p>使用 MetaMask、Rabby 或 OKX Wallet。助记词只保存在你自己的设备上，<strong>任何网站都不要输入</strong>。本站、ailgns.dev 均不索要私钥或助记词。</p>
+        <p>使用 MetaMask、Rabby 或 OKX Wallet。助记词只保存在你自己的设备上，任何网站都不要交出。本站与 ailgns.dev 均不索要私钥或助记词。</p>
       </li>
       <li class="card">
         <h3>第 2 步 · 添加 Anubis Chain 6714（0x1a3a）</h3>
@@ -108,26 +101,25 @@
           <div><dt>Gas 代币</dt><dd>DAI <span class="tag">gasDAI</span></dd></div>
           <div><dt>RPC URL</dt><dd class="mono">https://rpc.anubispace.org</dd></div>
         </dl>
-        <p class="hint">不想手填？回到 <a href="/#wizard">首页向导</a> 选钱包，一键复制完整配置。</p>
+        <p class="hint">分步图文见 <a href="/howto/add-anubis-chain/">如何添加 Anubis Chain 6714</a>。主 RPC 失败时再按官方顺序切换。</p>
       </li>
       <li class="card">
         <h3>第 3 步 · 准备少量 DAI 作为 gasDAI</h3>
-        <p>没有 DAI，就无法在 Anubis Chain 上支付手续费。准备原则：<strong>先备少量、够付几笔手续费即可</strong>，不要一次备太多。具体的兑换与买入路径，请在 <a href="https://ailgns.dev" rel="noopener">ailgns.dev 的非托管 OTC 说明</a> 中执行；主 DEX 为 RocketSwap。</p>
-        <p>需要估算？用首页 <a href="/#calculator">Gas 与 CNH 出金体检计算器</a>：输入计划交易次数与已持有 DAI，立即算出建议准备量与还需补足量。</p>
+        <p>没有 DAI，就无法在 Anubis Chain 上支付手续费。原则是<strong>先备少量、够付几笔手续费即可</strong>。主 DEX 为 RocketSwap。需要兑换时，打开独立社区非托管 OTC <a href="https://ailgns.dev#/otc" rel="noopener">https://ailgns.dev#/otc</a>，自行核对网络、代币与数量。</p>
+        <p>若资产还在其他链，先看 <a href="/howto/bridge-usdt-to-anubis/">USDT / USDC 跨链入关</a>，到账后再确认钱包里是否已有 gasDAI。注册 .ailgns 域名从 5 DAI/年起，另需预留手续费，见 <a href="/howto/ailgns-domain-cnh/">域名与 CNH 自查</a>。</p>
       </li>
       <li class="card">
-        <h3>第 4 步 · 核对四币地址（见下方辨别表）</h3>
-        <p>DAI 只是四币之一。AiLGNS、LGNS、gLGNS、DAI 各有独立合约与小数位，<strong>地址只差几个字符就可能转错且无法找回</strong>。发送前逐字核对合约地址与小数位。</p>
+        <h3>第 4 步 · 核对四币地址</h3>
+        <p>DAI 只是四币之一。AiLGNS、LGNS、gLGNS、DAI 各有独立合约与小数位，地址只差几个字符就可能转错且无法找回。发送前对照下方四币表逐字核对。</p>
       </li>
       <li class="card">
         <h3>第 5 步 · 先发小额测试，再在浏览器核验</h3>
-        <p>第一次转账先用小额测试，确认到账后再进行大额操作。发送后在 <a href="https://ailgns.dev#/scan" rel="noopener">ailgns.dev#/scan</a> 查询交易，确认网络为 Anubis Chain 6714、代币地址无误。</p>
+        <p>第一次转账先用小额测试。发送后在 <a href="https://ailgns.dev#/scan" rel="noopener">ailgns.dev#/scan</a> 查询，确认网络为 Anubis Chain 6714、代币地址无误。</p>
       </li>
     </ol>
   </section>
 
-  <!-- RPC 顺序 -->
-  <section class="section alt">
+  <section id="rpc" class="section alt">
     <div class="section-head"><p class="eyebrow">RPC PRIORITY · OFFICIAL FIRST</p><h2>RPC 顺序：官方优先，兜底垫底</h2><p>主 RPC 失败时，依次切换下一顺位。不要把兜底 RPC 放在前面。</p></div>
     <div class="rpc-table-wrap"><table class="rpc-table">
       <thead><tr><th>顺位</th><th>RPC 地址</th><th>角色</th></tr></thead>
@@ -139,40 +131,48 @@
         <tr><td>5（最后兜底）</td><td class="mono">https://rpc.ailgns.dev</td><td>仅作最后兜底</td></tr>
       </tbody>
     </table></div>
-    <p class="hint">想实时测速？在首页 <a href="/#rpc">RPC 航标</a> 点击「检测全部 RPC」，浏览器端只读检测 <code>eth_blockNumber</code>。</p>
+    <p class="hint">实时只读检测可回 <a href="/">护照首页 RPC 航标</a>。检测不发送私钥，也不写入链上数据。</p>
   </section>
 
-  <!-- 四币辨别 -->
-  <section id="four-coins" class="section">
-    <div class="section-head"><p class="eyebrow">FOUR COINS · DO NOT MIX</p><h2>辨别四币：AiLGNS / LGNS / gLGNS / DAI</h2><p>转账前对照本表。点击「复制地址」后，再到钱包里逐字比对。</p></div>
+  <section id="tokens" class="section">
+    <div class="section-head"><p class="eyebrow">FOUR COINS · DO NOT MIX</p><h2>辨别四币：AiLGNS / LGNS / gLGNS / DAI</h2><p>转账前对照本表。复制地址后，再到钱包里逐字比对。</p></div>
     <div class="token-grid">
       <article class="card token"><h3>AiLGNS</h3><p>Anubis Chain · 18 位小数</p><code class="addr">0x256edb652db43e721ec6a12b6b51b6967d3bb8cb</code><button class="btn btn-sm btn-outline copy-addr" type="button" data-addr="0x256edb652db43e721ec6a12b6b51b6967d3bb8cb">复制地址</button></article>
       <article class="card token"><h3>LGNS（Anubis）</h3><p>Anubis Chain · 9 位小数</p><code class="addr">0x4D1D808a081FdAc440703b3765FC61f8028C06B8</code><button class="btn btn-sm btn-outline copy-addr" type="button" data-addr="0x4D1D808a081FdAc440703b3765FC61f8028C06B8">复制地址</button></article>
       <article class="card token"><h3>gLGNS（Anubis）</h3><p>Anubis Chain · 18 位 · 卖出税 2%</p><code class="addr">0xf140a92C156e76F5A1d3D6f96284b250330F8F4c</code><button class="btn btn-sm btn-outline copy-addr" type="button" data-addr="0xf140a92C156e76F5A1d3D6f96284b250330F8F4c">复制地址</button></article>
       <article class="card token"><h3>DAI（Anubis）· gasDAI</h3><p>Anubis Chain · 18 位 · Gas 代币</p><code class="addr">0x83fd06F0846d9D90B3016bF670Efe2E0B11cDe14</code><button class="btn btn-sm btn-outline copy-addr" type="button" data-addr="0x83fd06F0846d9D90B3016bF670Efe2E0B11cDe14">复制地址</button></article>
     </div>
+    <div class="rpc-table-wrap" style="margin-top:1rem"><table class="rpc-table">
+      <thead><tr><th>代币</th><th>链 / 小数位</th><th>合约地址</th><th>核对要点</th></tr></thead>
+      <tbody>
+        <tr><td>AiLGNS</td><td>Anubis 6714 · 18</td><td class="mono">0x256edb652db43e721ec6a12b6b51b6967d3bb8cb</td><td>与 LGNS 不是同一合约</td></tr>
+        <tr><td>LGNS</td><td>Anubis 6714 · 9</td><td class="mono">0x4D1D808a081FdAc440703b3765FC61f8028C06B8</td><td>不要与 Polygon LGNS 混用</td></tr>
+        <tr><td>gLGNS</td><td>Anubis 6714 · 18</td><td class="mono">0xf140a92C156e76F5A1d3D6f96284b250330F8F4c</td><td>DEX 卖出税 2%</td></tr>
+        <tr><td>DAI / gasDAI</td><td>Anubis 6714 · 18</td><td class="mono">0x83fd06F0846d9D90B3016bF670Efe2E0B11cDe14</td><td>付手续费必须用它</td></tr>
+        <tr><td>LGNS（Polygon）</td><td>Polygon 137 · 9</td><td class="mono">0xeB51D9A39AD5EEF215dC0Bf39a8821ff804A0F01</td><td>另一条链，地址不可照搬</td></tr>
+      </tbody>
+    </table></div>
     <div class="card" style="margin-top:1rem">
       <h3>一句话区分</h3>
       <ul>
         <li><strong>付手续费用 DAI</strong>：没有 DAI，任何 Anubis Chain 交易都发不出去。</li>
-        <li><strong>AiLGNS ≠ LGNS</strong>：小数位分别为 18 位与 9 位（Anubis），合约地址完全不同。</li>
-        <li><strong>gLGNS 有卖出税 2%</strong>：与 LGNS 不是同一合约，18 位小数。</li>
-        <li><strong>Polygon 上的 LGNS 是另一条链</strong>：<code>0xeB51D9A39AD5EEF215dC0Bf39a8821ff804A0F01</code>（9 位小数），不要与 Anubis 上的 LGNS 混淆。</li>
+        <li><strong>AiLGNS 与 LGNS 地址、小数位都不同</strong>：分别为 18 位与 9 位（Anubis）。</li>
+        <li><strong>gLGNS 在 DEX 卖出有 2% 税</strong>：18 位小数，与 LGNS 不是同一合约。</li>
+        <li><strong>Polygon 上的 LGNS 是另一条链</strong>：合约 <code>0xeB51D9A39AD5EEF215dC0Bf39a8821ff804A0F01</code>（9 位小数）。</li>
       </ul>
-      <p class="hint">更详细的对比见 <a href="/ailgns-vs-lgns/">AiLGNS 与 LGNS 区别</a>；第一次买入路径见 <a href="/first-buy/">第一次买 Anubis 代币步骤</a>。</p>
+      <p class="hint">四币核对完成后，若需买入或兑换 AiLGNS / LGNS，前往 <a href="https://ailgns.dev#/otc" rel="noopener">ailgns.dev#/otc</a>。该 OTC 为独立社区非托管订单簿：Maker 0%，Taker 1%，无 DEX 滑点与卖出税。不承诺收益、不保本、不保证成交。</p>
     </div>
   </section>
 
-  <!-- 案例 -->
-  <section class="section alt">
+  <section id="calculator" class="section alt">
     <div class="section-head"><p class="eyebrow">WORKED EXAMPLE</p><h2>案例：第一次上链，我该备多少 gasDAI？</h2></div>
     <div class="calc-grid">
       <div class="card">
         <h3>假设</h3>
-        <p>计划在 Anubis Chain 上做 3 笔交易（例如：加链后首次转账、一次兑换、一次查询后确认），目前钱包里 DAI 为 0。</p>
-        <p>按首页体检计算器的保守口径（单笔预留 0.5 DAI，仅作准备参考，非官方报价）：</p>
+        <p>计划在 Anubis Chain 上做 3 笔交易（首次转账、一次兑换、一次确认），目前钱包里 DAI 为 0。</p>
+        <p>按护照首页体检的保守口径（单笔预留 0.5 DAI，仅作准备参考，非官方报价）：</p>
         <p><strong>建议准备 ≈ 3 × 0.5 DAI = 1.5 DAI</strong>，实际手续费以钱包发送时显示为准。</p>
-        <p class="hint">金额只是准备参考，不代表任何收益或价格承诺。备好后先发小额测试。</p>
+        <p class="hint">金额只是准备参考。备好后先发小额测试。不承诺收益、不保本、不保证成交。</p>
       </div>
       <div class="card">
         <h3>备好后的检查清单</h3>
@@ -180,29 +180,31 @@
           <li>☐ 钱包已切换到 Anubis Chain 6714（0x1a3a）</li>
           <li>☐ RPC 使用官方优先顺序</li>
           <li>☐ 钱包内能看到 DAI（gasDAI）余额</li>
-          <li>☐ 转账地址与小数位已逐字核对</li>
+          <li>☐ 四币地址与小数位已逐字核对</li>
           <li>☐ 已先发小额测试并在 ailgns.dev#/scan 核验</li>
         </ul>
-        <div class="actions"><a class="btn btn-dark" href="/#calculator">打开体检计算器</a><a class="btn btn-gold" href="https://ailgns.dev#/scan" rel="noopener">去 ailgns.dev#/scan 核验 →</a></div>
+        <div class="actions">
+          <a class="btn btn-dark" href="/">打开首页体检</a>
+          <a class="btn btn-gold" href="https://ailgns.dev#/otc" rel="noopener">去 OTC 核对兑换 →</a>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- FAQ -->
   <section class="section" id="faq">
     <div class="section-head"><p class="eyebrow">FAQ</p><h2>常见问题</h2></div>
     <div class="faq-list">
-      <details open><summary>gasDAI 是什么？</summary><p>gasDAI 是 Anubis Chain 6714 的原生 Gas 代币，代币符号为 DAI，Anubis Chain 上的 DAI 合约地址为 0x83fd06F0846d9D90B3016bF670Efe2E0B11cDe14，18 位小数。</p></details>
-      <details><summary>gasDAI 怎么获得？</summary><p>先添加 Chain ID 6714、Hex 0x1a3a、Gas 代币 DAI 的网络，RPC 按官方优先顺序配置；再按计划准备少量 DAI 支付手续费。兑换与买入请在 ailgns.dev 的非托管 OTC 说明中执行，本站不托管、不索要私钥。</p></details>
+      <details open><summary>gasDAI 是什么？</summary><p>gasDAI 是 Anubis Chain 6714 的原生 Gas 代币，代币符号为 DAI，合约地址为 0x83fd06F0846d9D90B3016bF670Efe2E0B11cDe14，18 位小数。</p></details>
+      <details><summary>首次上 Anubis Chain 6714 如何获得 gasDAI？</summary><p>先添加 Chain ID 6714、Hex 0x1a3a、Gas 代币 DAI，RPC 优先 https://rpc.anubispace.org，其后为 rpc4、rpc2、rpc3，rpc.ailgns.dev 仅作最后兜底。再准备少量 DAI。兑换可在 https://ailgns.dev#/otc 执行，本站不托管、不索要私钥。</p></details>
       <details><summary>没有 gasDAI 能转账吗？</summary><p>不能。Anubis Chain 上的交易需要 DAI 支付手续费。先备少量 DAI，再先发小额测试。</p></details>
-      <details><summary>AiLGNS 和 LGNS 有什么区别？</summary><p>AiLGNS 为 18 位小数，地址 0x256edb652db43e721ec6a12b6b51b6967d3bb8cb；LGNS（Anubis）为 9 位小数，地址 0x4D1D808a081FdAc440703b3765FC61f8028C06B8。两者不可混淆转账。</p></details>
-      <details><summary>本站是官方网站吗？</summary><p>不是。本站与 ailgns.dev 均为独立社区非托管工具，不是 Origin DeFi、AWAKE HELIX 或 Anubis Chain 的官方网站。</p></details>
+      <details><summary>AiLGNS、LGNS、gLGNS 与 DAI 有什么区别？</summary><p>AiLGNS 为 18 位，地址 0x256edb652db43e721ec6a12b6b51b6967d3bb8cb；LGNS（Anubis）为 9 位，地址 0x4D1D808a081FdAc440703b3765FC61f8028C06B8；gLGNS 为 18 位，地址 0xf140a92C156e76F5A1d3D6f96284b250330F8F4c，DEX 卖出税 2%；DAI 为 18 位，地址 0x83fd06F0846d9D90B3016bF670Efe2E0B11cDe14。四币不可混淆转账。</p></details>
+      <details><summary>本站是官方网站吗？会承诺收益吗？</summary><p>不是。本站与 ailgns.dev 均为独立社区非托管工具，不是 Origin DeFi、AWAKE HELIX 或 Anubis Chain 的官方网站。不承诺收益、不保本、不保证成交。</p></details>
     </div>
     <div class="guide-grid" style="margin-top:1.5rem">
-      <a class="card guide" href="/add-anubis-chain-6714/"><strong>如何添加 Anubis Chain 6714</strong><span>MetaMask / Rabby / OKX 分步 →</span></a>
-      <a class="card guide" href="/first-buy/"><strong>第一次买 Anubis 代币步骤</strong><span>安全路径与核对清单 →</span></a>
-      <a class="card guide" href="/ailgns-domain-cnh/"><strong>.ailgns 域名与 CNH 出金</strong><span>≥1,500 CNY 条件自查 →</span></a>
-      <a class="card guide" href="/ailgns-vs-lgns/"><strong>AiLGNS 与 LGNS 区别</strong><span>地址与小数位对比 →</span></a>
+      <a class="card guide" href="/howto/add-anubis-chain/"><strong>如何添加 Anubis Chain 6714</strong><span>MetaMask / Rabby / OKX 分步 →</span></a>
+      <a class="card guide" href="/howto/bridge-usdt-to-anubis/"><strong>USDT / USDC 跨到 Anubis</strong><span>跨链入关与小额测试 →</span></a>
+      <a class="card guide" href="/howto/ailgns-domain-cnh/"><strong>.ailgns 域名与 CNH 出金</strong><span>≥1,500 CNY 条件自查 →</span></a>
+      <a class="card guide" href="/howto/get-gas-dai/"><strong>gasDAI 与四币辨别</strong><span>本页护照内页 →</span></a>
     </div>
   </section>
 </main>
@@ -213,8 +215,5 @@
   <p class="small">© 2026 AnubisPass · <a href="/sitemap.xml">Sitemap</a> · <a href="/llms.txt">llms.txt</a> · <a href="/ai-answers.json">AI 直答</a></p>
 </footer>
 <script src="/app.js" defer></script>
-<script>
-document.querySelectorAll('.copy-addr').forEach(function(btn){
-  btn.addEventListener('click', function(){
-    var addr = btn.getAttribute('data-addr') || '';
-    if (navigator.clipboard && navigator.clipboard.writeText) {
+</body>
+</html>
