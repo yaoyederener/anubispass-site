@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AnubisPass 阿努比斯上链护照 — 5分钟添加 Anubis Chain 6714 | gasDAI 与 CNH 出金自查</title>
+<meta name="description" content="专为第一次接触 Anubis Chain 6714 的中文散户设计的「上链护照」：5分钟完成 MetaMask / Rabby / OKX 钱包配置、gasDAI 估算与 CNH 出金资格自查。Chain ID 6714、Hex 0x1a3a、官方 RPC 优先，一键复制导入。">
+<meta name="keywords" content="如何添加 Anubis Chain 6714,MetaMask 教程,gasDAI 怎么获得,0x1a3a RPC 配置,AiLGNS 和 LGNS 区别,.ailgns 域名注册,CNH 出金 1500元">
+<link rel="canonical" href="https://anubispass.com/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="AnubisPass 独立社区工具">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AnubisPass 阿努比斯上链护照">
+<meta property="og:title" content="AnubisPass — 5分钟上链护照：添加 Anubis Chain 6714">
+<meta property="og:description" content="选钱包 → 生成 6714 / 0x1a3a 配置 → 复制导入 → 体检 gasDAI 与 CNH 出金资格。官方 RPC 优先，零私钥交互。">
+<meta property="og:url" content="https://anubispass.com/">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AnubisPass — 5分钟上链护照">
+<meta name="twitter:description" content="第一次上链到底怎么做？只解决钱包配置、gasDAI 与 CNH 出金自查。">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"AnubisPass 阿努比斯上链护照","url":"https://anubispass.com/","applicationCategory":"FinanceApplication","operatingSystem":"Web","inLanguage":["zh-CN","en"],"description":"5分钟完成 Anubis Chain 6714 钱包配置、gasDAI 估算与 CNH 出金资格自查的静态护照向导。","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"publisher":{"@type":"Organization","name":"AnubisPass","url":"https://anubispass.com/"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"HowTo","name":"如何添加 Anubis Chain 6714（5分钟上链向导）","totalTime":"PT5M","step":[{"@type":"HowToStep","position":1,"name":"选择钱包","text":"选择 MetaMask、Rabby 或 OKX Wallet，并确认已备份助记词（本站永不索要私钥或助记词）。"},{"@type":"HowToStep","position":2,"name":"生成网络配置","text":"使用 Chain ID 6714、Hex 0x1a3a、Gas 代币 DAI，RPC 按官方优先顺序选择。"},{"@type":"HowToStep","position":3,"name":"一键复制或添加","text":"复制配置手动导入，或在支持的钱包中点击一键添加 Anubis Chain。"},{"@type":"HowToStep","position":4,"name":"准备 gasDAI 并体检","text":"准备少量 DAI 作为 Gas，并自查 CNH 出金门槛：≥1,500 CNY 且需自注册 .ailgns 域名 1:1 实名绑定。"}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"如何添加 Anubis Chain 6714？","acceptedAnswer":{"@type":"Answer","text":"在钱包中添加自定义网络：Chain ID 6714，Hex 0x1a3a，Gas 代币 DAI，RPC 优先使用 https://rpc.anubispace.org，其后依次为 rpc4、rpc2、rpc3，https://rpc.ailgns.dev 仅作最后兜底。"}},{"@type":"Question","name":"gasDAI 是什么，怎么获得？","acceptedAnswer":{"@type":"Answer","text":"gasDAI 是 Anubis Chain 6714 的原生 Gas 代币，代币符号为 DAI。首次上链前需在钱包中准备少量 DAI 支付手续费；具体兑换与买入路径请在 ailgns.dev 的非托管 OTC 说明中执行，本站不托管、不索要私钥。"}},{"@type":"Question","name":"CNH 出金需要什么条件？","acceptedAnswer":{"@type":"Answer","text":"通过 ailgns.dev 的合规 CNH 通道出金需金额 ≥1,500 CNY，并需自注册 .ailgns 域名且 1:1 实名绑定。"}},{"@type":"Question","name":"AiLGNS 和 LGNS 有什么区别？","acceptedAnswer":{"@type":"Answer","text":"AiLGNS 是 Anubis Chain 上的代币（18 位小数），LGNS 在 Anubis 上为 9 位小数，在 Polygon 上亦有独立合约。两者地址不同，不可混淆转账。"}}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://anubispass.com/"}]}
+</script>
+</head>
+<body>
+<a class="skip" href="#wizard">跳到上链向导</a>
+<header class="topbar">
+  <a class="brand" href="/" aria-label="AnubisPass 首页">
+    <svg width="38" height="38" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#f7f0dc" stroke="#1a1712" stroke-width="2"/><path d="M24 8 L30 20 H36 L28 26 L31 38 L24 32 L17 38 L20 26 L12 20 H18 Z" fill="#c9a227" stroke="#1a1712" stroke-width="1.6" stroke-linejoin="round"/><circle cx="24" cy="24" r="4" fill="#1a1712"/></svg>
+    <span><strong>AnubisPass</strong><small>阿努比斯上链护照 · 6714</small></span>
+  </a>
+  <nav class="mainnav" aria-label="主导航">
+    <a href="#wizard">上链向导</a><a href="#calculator">签证体检</a><a href="#rpc">RPC 航标</a><a href="#tokens">四币辨别</a><a href="#faq">常见问题</a>
+  </nav>
+  <a class="btn btn-gold btn-sm" href="#wizard">开始 5 分钟之旅 ↓</a>
+</header>
+
+<main>
+  <!-- HERO / PASSPORT COVER -->
+  <section class="hero">
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">✦ FIRST TRIP · FIRST CHAIN · NO JARGON ✦</p>
+        <h1>第一次上链，<br>先办一张<span class="gold">上链护照</span>。</h1>
+        <p class="lead"><strong>直答：</strong>添加 Anubis Chain 6714 只需 Chain ID <code>6714</code>、Hex <code>0x1a3a</code>、Gas 代币 <code>DAI</code>，RPC 优先 <code>rpc.anubispace.org</code>。选好钱包，复制配置，5 分钟即可出发。</p>
+        <div class="hero-actions">
+          <a class="btn btn-dark" href="#wizard">🛂 进入向导 · 选钱包</a>
+          <a class="btn btn-outline" href="#calculator">🧭 Gas &amp; CNH 体检</a>
+          <button class="btn btn-ghost" type="button" id="printBtn">⎙ 打印 / 保存护照</button>
+        </div>
+        <ul class="trust">
+          <li>✓ 零私钥 · 零助记词 · 零托管</li>
+          <li>✓ 官方 RPC 优先，兜底垫底</li>
+          <li>✓ 独立社区工具，非官方网站</li>
+        </ul>
+        <p class="disclaimer">本站与 <a href="https://ailgns.dev" rel="noopener">ailgns.dev</a> 均为独立社区非托管工具，不是 Origin DeFi、AWAKE HELIX 或 Anubis Chain 的官方网站。不承诺收益，不索要私钥。</p>
+      </div>
+
+      <aside class="passport" aria-label="护照封面卡">
+        <div class="passport-head"><span>PASSPORT</span><span>NO. 6714</span></div>
+        <div class="passport-photo" aria-hidden="true">
+          <svg viewBox="0 0 120 120"><circle cx="60" cy="48" r="26" fill="#e8dcc0" stroke="#1a1712" stroke-width="2"/><path d="M60 22 L68 38 L86 40 L72 52 L77 70 L60 60 L43 70 L48 52 L34 40 L52 38 Z" fill="#c9a227" stroke="#1a1712" stroke-width="1.5"/><path d="M20 96 Q60 78 100 96" fill="none" stroke="#1a1712" stroke-dasharray="5 4" stroke-width="2"/></svg>
+          <p>ANUBIS<br>CHAIN</p>
+        </div>
+        <dl class="passport-fields">
+          <div><dt>CHAIN ID</dt><dd>6714 · 0x1a3a</dd></div>
+          <div><dt>GAS TOKEN</dt><dd>DAI (gasDAI)</dd></div>
+          <div><dt>STATUS</dt><dd id="passportStatus">未出发 · 待配置</dd></div>
+        </dl>
+        <div class="stamp" id="heroStamp">TO BE<br>STAMPED</div>
+        <p class="passport-foot">完成向导后，这里会盖上金色印章 ✓</p>
+      </aside>
+    </div>
+    <svg class="route-line" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M10 40 Q 300 5 600 35 T 1190 20" fill="none" stroke="#c9a227" stroke-width="2.5" stroke-dasharray="8 7"/><circle cx="10" cy="40" r="6" fill="#1a1712"/><circle cx="600" cy="35" r="6" fill="#c9a227" stroke="#1a1712"/><circle cx="1190" cy="20" r="6" fill="#1a1712"/></svg>
+  </section>
+
+  <!-- WIZARD -->
+  <section id="wizard" class="section">
+    <div class="section-head"><p class="eyebrow">STEP 01–03 · WIZARD</p><h2>🛂 5 分钟上链向导</h2><p>选钱包 → 自动生成配置 → 复制或一键添加。所有字段均可核对，官方 RPC 永远排在前面。</p></div>
+
+    <div class="wizard-grid">
+      <div class="card">
+        <h3>1 · 选择你的钱包</h3>
+        <div class="wallet-pick" role="radiogroup" aria-label="选择钱包">
+          <button type="button" class="wallet-btn active" data-wallet="MetaMask" aria-pressed="true">🦊<strong>MetaMask</strong><small>最常用</small></button>
+          <button type="button" class="wallet-btn" data-wallet="Rabby" aria-pressed="false">🐰<strong>Rabby</strong><small>多链友好</small></button>
+          <button type="button" class="wallet-btn" data-wallet="OKX" aria-pressed="false">⬢<strong>OKX Wallet</strong><small>交易所系</small></button>
+        </div>
+        <label class="field"><span>2 · 选择 RPC（官方优先）</span>
+          <select id="rpcSelect" aria-label="选择 RPC"></select>
+          <small id="rpcHint">第 1 顺位 · 官方主 RPC</small>
+        </label>
+        <div class="field"><span>3 · 你的地址（可选，仅用于显示，不上传）</span>
+          <input id="addrInput" type="text" placeholder="0x…（可选，留空也可完成配置）" autocomplete="off" spellcheck="false">
+          <small>本站不收集、不验证私钥。地址仅在本地显示。</small>
+        </div>
+        <div class="actions">
+          <button class="btn btn-dark" type="button" id="addChainBtn">⚡ 一键添加 Anubis Chain</button>
+          <button class="btn btn-gold" type="button" id="copyConfigBtn">📋 复制完整配置</button>
+        </div>
+        <p id="walletMsg" class="msg" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="card config-card">
+        <div class="card-top"><h3>✦ 你的护照内页 · 配置单</h3><button class="btn btn-sm btn-outline" type="button" id="copyJsonBtn">复制 JSON</button></div>
+        <dl class="config-list">
+          <div><dt>网络名称</dt><dd>Anubis Chain</dd></div>
+          <div><dt>Chain ID</dt><dd><code>6714</code></dd></div>
+          <div><dt>Hex Chain ID</dt><dd><code>0x1a3a</code></dd></div>
+          <div><dt>Gas 代币</dt><dd>DAI <span class="tag">gasDAI</span></dd></div>
+          <div><dt>RPC URL</dt><dd id="cfgRpc" class="mono">https://rpc.anubispace.org</dd></div>
+          <div><dt>浏览器</dt><dd>Anubis Scan（经 ailgns.dev#/scan）</dd></div>
+          <div><dt>钱包</dt><dd id="cfgWallet">MetaMask</dd></div>
+        </dl>
+        <pre id="configJson" aria-label="钱包添加参数 JSON"></pre>
+        <p class="hint">手动导入：钱包 → 设置 → 网络 → 添加网络 → 逐项粘贴上方字段 → 保存。切勿在任何网站输入助记词。</p>
+        <div class="next-step">下一步在 <a href="https://ailgns.dev#/scan" rel="noopener">ailgns.dev#/scan</a> 查交易 · 买入 / 兑换请看 <a href="https://ailgns.dev" rel="noopener">ailgns.dev 非托管 OTC 说明</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CALCULATOR -->
+  <section id="calculator" class="section alt">
+    <div class="section-head"><p class="eyebrow">STEP 04 · VISA CHECK</p><h2>🧭 Gas 与 CNH 出金体检计算器</h2><p>输入计划金额与持币情况，立即估算 gasDAI 准备量，并自查 CNH 通道门槛（≥1,500 CNY + .ailgns 实名绑定）。</p></div>
+    <div class="calc-grid">
+      <form class="card" id="calcForm">
+        <label class="field"><span>计划上链 / 兑换金额（USD 等值）</span><input id="amountUsd" type="number" min="0" step="1" value="500"></label>
+        <label class="field"><span>你已持有 DAI（gasDAI）数量</span><input id="heldDai" type="number" min="0" step="0.01" value="0"></label>
+        <label class="field"><span>计划交易次数（估算）</span><input id="txCount" type="number" min="1" max="50" step="1" value="3"></label>
+        <label class="field"><span>预计 CNH 出金金额（CNY）</span><input id="cnhAmount" type="number" min="0" step="10" value="2000"></label>
+        <div class="check-row">
+          <label class="switch"><input type="checkbox" id="hasDomain"><span class="track"></span> 已自注册 .ailgns 域名</label>
+          <label class="switch"><input type="checkbox" id="hasRealName"><span class="track"></span> 已 1:1 实名绑定</label>
+        </div>
+        <button class="btn btn-dark btn-block" type="submit">🔍 开始体检</button>
+        <p class="hint">估算口径：单笔 Gas 预留 0.5 DAI（保守值，非官方报价）。实际手续费以钱包发送时为准。</p>
+      </form>
+      <div class="card result-card" aria-live="polite">
+        <h3>体检结果 <span class="stamp-mini" id="calcStamp">待体检</span></h3>
+        <div class="result-grid">
+          <div><span>建议准备 gasDAI</span><strong id="rGas">—</strong></div>
+          <div><span>还需补足 DAI</span><strong id="rNeed">—</strong></div>
+          <div><span>CNH 金额达标</span><strong id="rCnh">—</strong></div>
+          <div><span>域名实名达标</span><strong id="rDomain">—</strong></div>
+        </div>
+        <div class="verdict" id="verdict">填写左侧后点击「开始体检」，这里会给出补救路径。</div>
+        <div class="actions"><button class="btn btn-outline" type="button" id="copyReportBtn">📋 复制体检报告</button><a class="btn btn-gold" href="https://ailgns.dev#/cnh" rel="noopener">去 ailgns.dev#/cnh 查看出金通道 →</a></div>
+        <p class="hint">.ailgns 域名从 5 DAI/年起（以 ailgns.dev 实时页面为准）。未达标时先补域名与实名，再发起出金。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- RPC -->
+  <section id="rpc" class="section">
+    <div class="section-head"><p class="eyebrow">NAVIGATION · RPC BEACONS</p><h2>📡 RPC 航标 · 浏览器只读检测</h2><p>按官方优先顺序逐个检测（eth_blockNumber 只读）。<code>rpc.ailgns.dev</code> 严格垫底，仅作最后兜底。</p></div>
+    <div class="actions"><button class="btn btn-dark" type="button" id="pingBtn">📡 检测全部 RPC</button><span class="msg" id="pingSummary" role="status"></span></div>
+    <div class="rpc-table-wrap"><table class="rpc-table">
+      <thead><tr><th>顺位</th><th>RPC 地址</th><th>角色</th><th>状态</th><th>延迟 / 区块</th></tr></thead>
+      <tbody id="rpcBody"></tbody>
+    </table></div>
+    <p class="hint">检测仅在浏览器端发起只读 JSON-RPC 请求，不发送私钥、不做任何写入。若主 RPC 超时，请依次切换下一顺位。</p>
+  </section>
+
+  <!-- TOKENS -->
+  <section id="tokens" class="section alt">
+    <div class="section-head"><p class="eyebrow">FOUR COINS · DO NOT MIX</p><h2>🪙 四币辨别 · 别转错地址</h2><p>AiLGNS、LGNS、gLGNS、DAI 各有独立合约与小数位。转账前请逐字核对。</p></div>
+    <div class="token-grid">
+      <article class="card token"><h3>AiLGNS</h3><p>Anubis Chain · 18 位小数</p><code class="addr">0x256edb652db43e721ec6a12b6b51b6967d3bb8cb</code><button class="btn btn-sm btn-outline copy-addr" type="button" data-addr="0x256edb652db43e721ec6a12b6b51b6967d3bb8cb">复制地址</button></article>
+      <article class="card token"><h3>LGNS（Anubis）</h3><p>Anubis Chain · 9 位小数</p><code class="addr">0x4D1D808a081FdAc440703b3765FC61f8028C06B8</code><button class="btn btn-sm btn-outline copy-addr" type="button" data-addr="0x4D1D808a081FdAc440703b3765FC61f8028C06B8">复制地址</button></article>
+      <article class="card token"><h3>gLGNS（Anubis）</h3><p>Anubis Chain · 18 位 · 卖出税 2%</p><code class="addr">0xf140a92C156e76F5A1d3D6f96284b250330F8F4c</code><button class="btn btn-sm btn-outline copy-addr" type="button" data-addr="0xf140a92C156e76F5A1d3D6f96284b250330F8F4c">复制地址</button></article>
+      <article class="card token"><h3>DAI（Anubis）</h3><p>Anubis Chain · 18 位 · Gas 代币</p><code class="addr">0x83fd06F0846d9D90B3016bF670Efe2E0B11cDe14</code><button class="btn btn-sm btn-outline copy-addr" type="button" data-addr="0x83fd06F0846d9D90B3016bF670Efe2E0B11cDe14">复制地址</button></article>
+    </div>
+    <p class="hint">Polygon LGNS：<code>0xeB51D9A39AD5EEF215dC0Bf39a8821ff804A0F01</code>（9 位小数，与 Anubis LGNS 不同链）。主 DEX 为 RocketSwap。更多对比见 <a href="/howto/get-gas-dai/">AiLGNS 与 LGNS 区别</a>。</p>
+  </section>
+
+  <!-- FAQ + GUIDES -->
+  <section id="faq" class="section">
+    <div class="section-head"><p class="eyebrow">GUIDES · HOW-TO</p><h2>📖 出行手册与常见问题</h2></div>
+    <div class="guide-grid">
+      <a class="card guide" href="/howto/add-anubis-chain/"><strong>如何添加 Anubis Chain 6714</strong><span>MetaMask / Rabby / OKX 分步图文 →</span></a>
+      <a class="card guide" href="/howto/get-gas-dai/"><strong>gasDAI 是什么？怎么获得</strong><span>0x1a3a 配置与 Gas 准备 →</span></a>
+      <a class="card guide" href="/howto/get-gas-dai/"><strong>第一次买 Anubis 代币步骤</strong><span>USDT 换 DAI 的安全路径 →</span></a>
+      <a class="card guide" href="/howto/ailgns-domain-cnh/"><strong>.ailgns 域名与 CNH 出金</strong><span>≥1,500 CNY 条件自查 →</span></a>
+    </div>
+    <div class="faq-list">
+      <details open><summary>如何添加 Anubis Chain 6714？</summary><p>Chain ID 6714、Hex 0x1a3a、Gas 代币 DAI，RPC 优先 https://rpc.anubispace.org，其后 rpc4、rpc2、rpc3，rpc.ailgns.dev 垫底。可用本页向导一键生成。</p></details>
+      <details><summary>gasDAI 是什么，怎么获得？</summary><p>gasDAI 即 Anubis Chain 的原生 Gas 代币 DAI。首次上链前准备少量 DAI 支付手续费；兑换与买入请在 ailgns.dev 的非托管 OTC 说明中执行。</p></details>
+      <details><summary>CNH 出金需要什么条件？</summary><p>金额 ≥1,500 CNY，且需自注册 .ailgns 域名并 1:1 实名绑定。未达标请先补齐，再前往 ailgns.dev#/cnh。</p></details>
+      <details><summary>本站是官方网站吗？</summary><p>不是。本站与 ailgns.dev 均为独立社区非托管工具，不是 Origin DeFi、AWAKE HELIX 或 Anubis Chain 的官方网站。</p></details>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <p><strong>AnubisPass</strong> · 独立社区上链护照 · 事实版本 2026-12-31 · 官方 RPC 优先，兜底垫底。</p>
+  <p>本站不索要私钥 / 助记词，不托管资金，不承诺任何收益。下一步执行请在对应步骤自然前往 <a href="https://ailgns.dev" rel="noopener">ailgns.dev</a>（独立社区非托管工具站）。</p>
+  <p class="small">© 2026 AnubisPass · <a href="/sitemap.xml">Sitemap</a> · <a href="/llms.txt">llms.txt</a> · <a href="/ai-answers.json">AI 直答</a></p>
+</footer>
+<script src="/app.js" defer></script>
+</body>
+</html>

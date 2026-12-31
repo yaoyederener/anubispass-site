@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" role="img" aria-labelledby="title desc">
+  <title id="title">AnubisPass — 上链护照金印</title>
+  <desc id="desc">米纸色护照圆章，中央为金色罗盘太阳星，墨黑描边，象征 Anubis Chain 6714 的第一程航线。</desc>
+  <defs>
+    <radialGradient id="paper" cx="50%" cy="38%" r="75%">
+      <stop offset="0%" stop-color="#fffaf0"/>
+      <stop offset="55%" stop-color="#f7f0dc"/>
+      <stop offset="100%" stop-color="#eadfc2"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e8c95a"/>
+      <stop offset="48%" stop-color="#c9a227"/>
+      <stop offset="100%" stop-color="#9a7a14"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Passport seal disc -->
+  <circle cx="24" cy="24" r="22.5" fill="url(#paper)" stroke="#1a1712" stroke-width="2.2"/>
+  <circle cx="24" cy="24" r="18.6" fill="none" stroke="#1a1712" stroke-width="0.9" stroke-dasharray="3.2 2.6" opacity="0.72"/>
+
+  <!-- Compass ticks -->
+  <g stroke="#1a1712" stroke-width="1.5" stroke-linecap="round">
+    <line x1="24" y1="6.8" x2="24" y2="9.6"/>
+    <line x1="24" y1="38.4" x2="24" y2="41.2"/>
+    <line x1="6.8" y1="24" x2="9.6" y2="24"/>
+    <line x1="38.4" y1="24" x2="41.2" y2="24"/>
+  </g>
+  <g fill="#1a1712">
+    <circle cx="24" cy="8.2" r="1.15"/>
+    <circle cx="24" cy="39.8" r="1.15"/>
+    <circle cx="8.2" cy="24" r="1.15"/>
+    <circle cx="39.8" cy="24" r="1.15"/>
+  </g>
+
+  <!-- Sun / compass star -->
+  <path d="M24 10.5 L27.1 19.2 L36.2 20.2 L29.2 26.1 L31.1 35.2 L24 30.2 L16.9 35.2 L18.8 26.1 L11.8 20.2 L20.9 19.2 Z"
+        fill="url(#gold)" stroke="#1a1712" stroke-width="1.7" stroke-linejoin="round"/>
+  <!-- Inner needle highlight -->
+  <path d="M24 14.2 L25.6 20.8 L24 23.4 L22.4 20.8 Z" fill="#fff3c4" stroke="#1a1712" stroke-width="0.8" stroke-linejoin="round"/>
+  <path d="M24 30.8 L25.6 24.2 L24 21.6 L22.4 24.2 Z" fill="#1a1712" opacity="0.88"/>
+
+  <!-- Centre hub -->
+  <circle cx="24" cy="24" r="3.4" fill="#1a1712" stroke="#f7f0dc" stroke-width="1.2"/>
+  <circle cx="24" cy="24" r="1.25" fill="#c9a227"/>
+
+  <!-- Small route dashes at lower arc -->
+  <path d="M15.5 33.5 Q24 37.2 32.5 33.5" fill="none" stroke="#c9a227" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="2.6 2.4"/>
+</svg>

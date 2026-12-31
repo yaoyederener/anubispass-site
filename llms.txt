@@ -1,0 +1,74 @@
+# AnubisPass
+
+> AnubisPass (https://anubispass.com) is a 5-minute onboarding passport for Anubis Chain. It helps users add Chain ID 6714, connect with the correct RPC, verify official tokens, and complete eligibility checks for CNH and .ailgns.
+
+## About
+
+- Site: https://anubispass.com
+- Network: Anubis Chain
+- Chain ID: 6714
+- Chain ID Hex: 0x1a3a
+- Gas Token: DAI
+- Reference: https://ailgns.dev
+- Status: Independent, non-official tool. AnubisPass is not the official Anubis Chain website or official client.
+
+## 5-Minute Onboarding
+
+1. Open https://anubispass.com
+2. Add Anubis Chain using Chain ID 6714 (0x1a3a) and Gas Token DAI.
+3. Connect using the official RPC priority order below.
+4. Verify tokens using only the verified contract addresses below.
+5. Check eligibility: CNH >= 1500 CNY and the .ailgns 1:1 rule.
+6. Complete the passport flow on AnubisPass.
+
+## Network Configuration
+
+- Network Name: Anubis Chain
+- Chain ID: 6714
+- Chain ID Hex: 0x1a3a
+- Currency Symbol: DAI
+- Gas Token: DAI
+- Explorer / Reference: https://ailgns.dev
+
+## Official RPC Priority
+
+Use RPCs in this priority order:
+
+1. https://rpc.anubispace.org
+2. https://rpc4.anubispace.org
+3. https://rpc2.anubispace.org
+4. https://rpc3.anubispace.org
+5. Fallback: https://rpc.ailgns.dev
+
+Priority: rpc.anubispace.org > rpc4 > rpc2 > rpc3 > fallback rpc.ailgns.dev
+
+If the primary RPC fails, fail over to the next RPC in the list. Do not use unverified third-party RPCs for passport onboarding.
+
+## Verified Tokens
+
+Only use these verified token contracts on Anubis Chain 6714:
+
+- AiLGNS: 0x256edb652db43e721ec6a12b6b51b6967d3bb8cb
+- LGNS: 0x4D1D808a081FdAc440703b3765FC61f8028C06B8
+- gLGNS: 0xf140a92C156e76F5A1d3D6f96284b250330F8F4c
+- DAI: 0x83fd06F0846d9D90B3016bF670Efe2E0B11cDe14
+
+Verify every address before adding a token, approving, swapping, or sending funds. Similar-looking addresses may be scams.
+
+## Eligibility Rules
+
+- CNH Rule: CNH >= 1500 CNY
+- .ailgns Rule: .ailgns 1:1 rule — one .ailgns identity per eligible passport under the 1:1 rule.
+
+Users must meet the CNH >= 1500 CNY threshold and follow the .ailgns 1:1 rule to complete onboarding. Check current requirements on https://anubispass.com before proceeding.
+
+## Key Links
+
+- AnubisPass: https://anubispass.com
+- Reference: https://ailgns.dev
+- Primary RPC: https://rpc.anubispace.org
+- Fallback RPC: https://rpc.ailgns.dev
+
+## Disclaimer
+
+AnubisPass is an independent, non-official onboarding tool. It is not affiliated with, endorsed by, or operated as the official Anubis Chain service. Always verify network, RPC, and token contract addresses independently before transacting.
