@@ -106,7 +106,7 @@
       nativeCurrency: { name: GAS_TOKEN, symbol: GAS_TOKEN, decimals: GAS_DECIMALS },
       rpcUrl: state.rpc,
       rpcUrls: [state.rpc],
-      blockExplorerUrl: 'https://ailgns.dev#/scan',
+      blockExplorerUrl: 'https://ailgns.dev/?from=anubispass#/scan',
       wallet: state.wallet
     };
   }
@@ -117,7 +117,7 @@
       chainName: CHAIN_NAME,
       nativeCurrency: { name: GAS_TOKEN, symbol: GAS_TOKEN, decimals: GAS_DECIMALS },
       rpcUrls: [state.rpc],
-      blockExplorerUrls: ['https://ailgns.dev#/scan']
+      blockExplorerUrls: ['https://ailgns.dev/?from=anubispass#/scan']
     }];
   }
 
@@ -131,7 +131,7 @@
       'Hex Chain ID：' + c.hexChainId,
       'Gas 代币：' + c.nativeCurrency.symbol + ' (gasDAI) · ' + c.nativeCurrency.decimals + ' 位小数',
       'RPC URL：' + c.rpcUrl,
-      '浏览器：https://ailgns.dev#/scan',
+      '浏览器：https://ailgns.dev/?from=anubispass#/scan',
       '',
       '手动导入：钱包 → 设置 → 网络 → 添加网络 → 逐项粘贴上方字段 → 保存。',
       '安全提醒：本站永不索要私钥或助记词。'
@@ -152,7 +152,7 @@
         chainName: cfg.chainName,
         nativeCurrency: cfg.nativeCurrency,
         rpcUrls: cfg.rpcUrls,
-        blockExplorerUrls: ['https://ailgns.dev#/scan']
+        blockExplorerUrls: ['https://ailgns.dev/?from=anubispass#/scan']
       }, null, 2);
     }
   }
@@ -287,7 +287,7 @@
     }
     if (!hasDomain) lines.push('⚠ 尚未自注册 .ailgns 域名：CNH 出金要求自注册域名并 1:1 实名绑定，请先完成域名注册。');
     if (hasDomain && !hasRealName) lines.push('⚠ 域名已注册但未完成 1:1 实名绑定：请先完成实名绑定，再发起 CNH 出金。');
-    if (cnhOk && domainOk) lines.push('✓ CNH 体检通过：金额与域名实名均达标，可前往 ailgns.dev#/cnh 查看出金通道。');
+    if (cnhOk && domainOk) lines.push('✓ CNH 体检通过：金额与域名实名均达标，可前往 https://ailgns.dev/?from=anubispass#/cnh 查看出金通道与最新维护公告。');
 
     var passed = need <= 0 && cnhOk && domainOk;
     if (stamp) stamp.textContent = passed ? '通过 ✓' : '待补救';
@@ -297,7 +297,7 @@
         : '体检结果：' + lines.join(' ');
     }
     state.lastReport = [
-      'AnubisPass 体检报告 · 2026-12-31',
+      'AnubisPass 体检报告 · 2027-01-02',
       '计划金额：' + fmtNum(amountUsd) + ' USD 等值',
       '交易次数：' + txCount + ' 笔（单笔预留 0.5 DAI）',
       '建议 gasDAI：' + fmtNum(suggested) + ' DAI',
@@ -306,7 +306,7 @@
       'CNH 金额：' + fmtNum(cnhAmount) + ' CNY（门槛 ≥1,500 CNY）' + (cnhOk ? ' 达标' : ' 未达标'),
       '.ailgns 域名：' + (hasDomain ? '已注册' : '未注册') + ' · 实名绑定：' + (hasRealName ? '已绑定' : '未绑定'),
       '结论：' + (passed ? '通过' : '待补救'),
-      '下一步：https://ailgns.dev#/cnh'
+      '下一步：https://ailgns.dev/?from=anubispass#/cnh'
     ].join('\n');
   }
 

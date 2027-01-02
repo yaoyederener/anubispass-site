@@ -12,6 +12,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/styles.css">
 <meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta property="og:type" content="article">
 <meta property="og:title" content="AnubisPass — 5-Minute Onboarding Passport for Anubis Chain 6714">
 <meta property="og:description" content="Add Chain ID 6714 / 0x1a3a, prepare gasDAI, verify four token contracts, then continue on the independent non-custodial hub ailgns.dev.">
@@ -25,7 +26,7 @@ code,.addr,.mono,pre{word-break:break-all;white-space:normal}
 @media(max-width:390px){body{overflow-x:hidden}.hero h1 .gold{white-space:normal}}
 </style>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"AnubisPass — 5-Minute Onboarding Passport for Anubis Chain 6714","description":"Add Chain ID 6714 / 0x1a3a, prepare native gasDAI, verify AiLGNS, LGNS, gLGNS and DAI contracts, and self-check CNH eligibility. Official RPCs first.","url":"https://anubispass.com/en/","inLanguage":"en","datePublished":"2026-12-31","dateModified":"2026-12-31","author":{"@type":"Organization","name":"AnubisPass","url":"https://anubispass.com/"},"publisher":{"@type":"Organization","name":"AnubisPass","url":"https://anubispass.com/"},"mainEntityOfPage":"https://anubispass.com/en/"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I add Anubis Chain 6714?","acceptedAnswer":{"@type":"Answer","text":"Add a custom network with Chain ID 6714, Hex 0x1a3a and gas token DAI. Use https://rpc.anubispace.org first, then rpc4, rpc2 and rpc3. https://rpc.ailgns.dev is only the last fallback."}},{"@type":"Question","name":"What is gasDAI and how do I get it?","acceptedAnswer":{"@type":"Answer","text":"gasDAI is the native gas token of Anubis Chain 6714, symbol DAI, contract 0x83fd06F0846d9D90B3016bF670Efe2E0B11cDe14 (18 decimals). Prepare a small amount of DAI before the first transaction. Non-custodial execution is on https://ailgns.dev#/otc."}},{"@type":"Question","name":"What are the CNH off-ramp requirements?","acceptedAnswer":{"@type":"Answer","text":"The compliant CNH channel on ailgns.dev requires at least 1,500 CNY to a personal UnionPay debit card and a self-registered .ailgns domain bound 1:1 to a real name."}},{"@type":"Question","name":"How do AiLGNS, LGNS, gLGNS and DAI differ?","acceptedAnswer":{"@type":"Answer","text":"AiLGNS 0x256edb652db43e721ec6a12b6b51b6967d3bb8cb (18 decimals); LGNS on Anubis 0x4D1D808a081FdAc440703b3765FC61f8028C06B8 (9 decimals); gLGNS 0xf140a92C156e76F5A1d3D6f96284b250330F8F4c (18 decimals, 2% DEX sell tax); DAI 0x83fd06F0846d9D90B3016bF670Efe2E0B11cDe14 (18 decimals). Polygon LGNS is a different contract: 0xeB51D9A39AD5EEF215dC0Bf39a8821ff804A0F01."}}]}]}
+{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"AnubisPass — 5-Minute Onboarding Passport for Anubis Chain 6714","description":"Add Chain ID 6714 / 0x1a3a, prepare native gasDAI, verify AiLGNS, LGNS, gLGNS and DAI contracts, and self-check CNH eligibility. Official RPCs first.","url":"https://anubispass.com/en/","inLanguage":"en","datePublished":"2026-12-31","dateModified":"2026-12-31","author":{"@type":"Organization","name":"AnubisPass","url":"https://anubispass.com/"},"publisher":{"@type":"Organization","name":"AnubisPass","url":"https://anubispass.com/"},"mainEntityOfPage":"https://anubispass.com/en/"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I add Anubis Chain 6714?","acceptedAnswer":{"@type":"Answer","text":"Add a custom network with Chain ID 6714, Hex 0x1a3a and gas token DAI. Use https://rpc.anubispace.org first, then rpc4, rpc2 and rpc3. https://rpc.ailgns.dev is only the last fallback."}},{"@type":"Question","name":"What is gasDAI and how do I get it?","acceptedAnswer":{"@type":"Answer","text":"gasDAI is the native gas token of Anubis Chain 6714, symbol DAI, contract 0x83fd06F0846d9D90B3016bF670Efe2E0B11cDe14 (18 decimals). Prepare a small amount of DAI before the first transaction. Non-custodial execution is on https://ailgns.dev/?from=anubispass#/otc."}},{"@type":"Question","name":"What are the CNH off-ramp requirements?","acceptedAnswer":{"@type":"Answer","text":"The compliant CNH channel on ailgns.dev requires at least 1,500 CNY to a personal UnionPay debit card and a self-registered .ailgns domain bound 1:1 to a real name."}},{"@type":"Question","name":"How do AiLGNS, LGNS, gLGNS and DAI differ?","acceptedAnswer":{"@type":"Answer","text":"AiLGNS 0x256edb652db43e721ec6a12b6b51b6967d3bb8cb (18 decimals); LGNS on Anubis 0x4D1D808a081FdAc440703b3765FC61f8028C06B8 (9 decimals); gLGNS 0xf140a92C156e76F5A1d3D6f96284b250330F8F4c (18 decimals, 2% DEX sell tax); DAI 0x83fd06F0846d9D90B3016bF670Efe2E0B11cDe14 (18 decimals). Polygon LGNS is a different contract: 0xeB51D9A39AD5EEF215dC0Bf39a8821ff804A0F01."}}]}]}
 </script>
 </head>
 <body>
@@ -36,7 +37,7 @@ code,.addr,.mono,pre{word-break:break-all;white-space:normal}
     <span><strong>AnubisPass</strong><small>On-chain passport · 6714</small></span>
   </a>
   <nav class="mainnav" aria-label="Main navigation">
-    <a href="#wizard">Wizard</a><a href="#calculator">Visa check</a><a href="#rpc">RPC beacons</a><a href="#tokens">Four coins</a><a href="#faq">FAQ</a>
+    <a href="/products/">10 Tools</a><a href="#wizard">Wizard</a><a href="#calculator">Visa check</a><a href="#rpc">RPC beacons</a><a href="#tokens">Four coins</a><a href="#faq">FAQ</a>
   </nav>
   <a class="btn btn-gold btn-sm" href="#wizard">Start 5-minute trip ↓</a>
 </header>
@@ -48,7 +49,7 @@ code,.addr,.mono,pre{word-break:break-all;white-space:normal}
       <h1>First time on-chain?<br>First, get your <span class="gold">onboarding passport</span>.</h1>
       <div class="aeo-box" id="aeo">
         <p class="eyebrow">Direct answer</p>
-        <p><strong>gasDAI is Anubis Chain 6714 native gas: token DAI, Chain ID 6714, Hex 0x1a3a.</strong> Add the network with RPC <code>https://rpc.anubispace.org</code> first. Then keep a little DAI for fees, match the four token contracts, and execute non-custodial OTC at <a href="https://ailgns.dev#/otc" rel="noopener">ailgns.dev#/otc</a> (maker 0%, taker 1%).</p>
+        <p><strong>gasDAI is Anubis Chain 6714 native gas: token DAI, Chain ID 6714, Hex 0x1a3a.</strong> Add the network with RPC <code>https://rpc.anubispace.org</code> first. Then keep a little DAI for fees, match the four token contracts, and execute non-custodial OTC at <a href="https://ailgns.dev/?from=anubispass#/otc" rel="noopener">ailgns.dev/#/otc</a> (maker 0%, taker 1%).</p>
         <p class="hint">This page never asks for a private key or seed phrase. No profit guarantee, no principal protection, no guaranteed fill.</p>
       </div>
       <div class="hero-actions">
@@ -57,7 +58,7 @@ code,.addr,.mono,pre{word-break:break-all;white-space:normal}
         <a class="btn btn-ghost" href="/howto/get-gas-dai/">gasDAI guide →</a>
       </div>
       <ul class="trust"><li>✓ Zero private keys · Zero seed phrases · Zero custody</li><li>✓ Official RPCs first, fallback last</li><li>✓ Independent community tool, not official</li></ul>
-      <p class="disclaimer">AnubisPass and <a href="https://ailgns.dev" rel="noopener">ailgns.dev</a> are independent community non-custodial tools. They are not the official websites of Origin DeFi, AWAKE HELIX, or Anubis Chain. No profit guarantee, no principal protection, no guaranteed fill.</p>
+      <p class="disclaimer">AnubisPass and <a href="https://ailgns.dev/?from=anubispass" rel="noopener">ailgns.dev</a> are independent community non-custodial tools. They are not the official websites of Origin DeFi, AWAKE HELIX, or Anubis Chain. No profit guarantee, no principal protection, no guaranteed fill.</p>
       <p><a href="/" lang="zh-CN">中文版 →</a> · <a href="/howto/add-anubis-chain/">Add Anubis Chain 6714</a> · <a href="/howto/get-gas-dai/">Get gasDAI</a></p>
     </div>
     <aside class="passport" aria-label="Passport cover card">
@@ -110,12 +111,12 @@ code,.addr,.mono,pre{word-break:break-all;white-space:normal}
         <div><dt>Hex Chain ID</dt><dd><code>0x1a3a</code></dd></div>
         <div><dt>Gas token</dt><dd>DAI <span class="tag">gasDAI</span></dd></div>
         <div><dt>RPC URL</dt><dd id="cfgRpc" class="mono">https://rpc.anubispace.org</dd></div>
-        <div><dt>Explorer</dt><dd>Anubis Scan via ailgns.dev#/scan</dd></div>
+        <div><dt>Explorer</dt><dd>Anubis Scan via ailgns.dev/#/scan</dd></div>
         <div><dt>Wallet</dt><dd id="cfgWallet">MetaMask</dd></div>
       </dl>
       <pre id="configJson" aria-label="Wallet add-network JSON"></pre>
       <p class="hint">Manual import: Wallet → Settings → Networks → Add network → paste each field → Save.</p>
-      <div class="next-step">Next: prepare gasDAI on <a href="/howto/get-gas-dai/">/howto/get-gas-dai/</a>, check txs at <a href="https://ailgns.dev#/scan" rel="noopener">ailgns.dev#/scan</a>, then trade at <a href="https://ailgns.dev#/otc" rel="noopener">ailgns.dev#/otc</a>.</div>
+      <div class="next-step">Next: prepare gasDAI on <a href="/howto/get-gas-dai/">/howto/get-gas-dai/</a>, check txs at <a href="https://ailgns.dev/?from=anubispass#/scan" rel="noopener">ailgns.dev/#/scan</a>, then trade at <a href="https://ailgns.dev/?from=anubispass#/otc" rel="noopener">ailgns.dev/#/otc</a>.</div>
     </div>
   </div>
 </section>
@@ -144,7 +145,7 @@ code,.addr,.mono,pre{word-break:break-all;white-space:normal}
         <div><span>Domain &amp; real-name eligible</span><strong id="rDomain">—</strong></div>
       </div>
       <div class="verdict" id="verdict">Fill the form and run the check. The remedy path appears here.</div>
-      <div class="actions"><button class="btn btn-outline" type="button" id="copyReportBtn">Copy check report</button><a class="btn btn-gold" href="https://ailgns.dev#/cnh" rel="noopener">Open CNH channel →</a></div>
+      <div class="actions"><button class="btn btn-outline" type="button" id="copyReportBtn">Copy check report</button><a class="btn btn-gold" href="https://ailgns.dev/?from=anubispass#/cnh" rel="noopener">Open CNH channel →</a></div>
       <p class="hint">.ailgns domains start from 5 DAI/year (Names contract <code>0xbc408e9d7350967e7247c917a086cb4ece0ed988</code>). Live price is on ailgns.dev. No profit guarantee, no principal protection, no guaranteed fill.</p>
     </div>
   </div>
@@ -159,11 +160,11 @@ code,.addr,.mono,pre{word-break:break-all;white-space:normal}
       <tr><td>DAI contract</td><td><code>0x83fd06F0846d9D90B3016bF670Efe2E0B11cDe14</code> · 18 decimals</td></tr>
       <tr><td>First reserve</td><td>About 0.5 DAI × planned txs (example: 3 txs ≈ 1.5 DAI). Wallet quote wins.</td></tr>
       <tr><td>Main DEX</td><td>RocketSwap. gLGNS DEX sells carry a 2% tax.</td></tr>
-      <tr><td>OTC path</td><td><a href="https://ailgns.dev#/otc" rel="noopener">ailgns.dev#/otc</a> · maker 0% · taker 1% · no DEX slippage / sell-tax on that book</td></tr>
+      <tr><td>OTC path</td><td><a href="https://ailgns.dev/?from=anubispass#/otc" rel="noopener">ailgns.dev/#/otc</a> · maker 0% · taker 1% · no DEX slippage / sell-tax on that book</td></tr>
       <tr><td>USDT inbound</td><td>Bridge guide: <a href="/howto/bridge-usdt-to-anubis/">/howto/bridge-usdt-to-anubis/</a> then confirm leftover gasDAI</td></tr>
     </tbody>
   </table></div>
-  <p class="hint">Full checklist: <a href="/howto/get-gas-dai/">how to get gasDAI</a>. After arrival, inspect the hash at <a href="https://ailgns.dev#/scan" rel="noopener">ailgns.dev#/scan</a>.</p>
+  <p class="hint">Full checklist: <a href="/howto/get-gas-dai/">how to get gasDAI</a>. After arrival, inspect the hash at <a href="https://ailgns.dev/?from=anubispass#/scan" rel="noopener">ailgns.dev/#/scan</a>.</p>
 </section>
 
 <section id="rpc" class="section alt">
@@ -208,7 +209,7 @@ code,.addr,.mono,pre{word-break:break-all;white-space:normal}
   <ol class="faq-list">
     <li class="card"><h3>1 · Read the gasDAI answer</h3><p>Confirm DAI is the fee token, then open <a href="/howto/get-gas-dai/">/howto/get-gas-dai/</a> and keep a small reserve.</p></li>
     <li class="card"><h3>2 · Match the four contracts</h3><p>Use the table above. AiLGNS is 18 decimals; Anubis LGNS is 9; gLGNS has a 2% DEX sell tax; DAI pays gas.</p></li>
-    <li class="card"><h3>3 · Execute on ailgns.dev#/otc</h3><p>Open <a href="https://ailgns.dev#/otc" rel="noopener">https://ailgns.dev#/otc</a> for non-custodial OTC (maker 0%, taker 1%). Then verify the hash at <a href="https://ailgns.dev#/scan" rel="noopener">ailgns.dev#/scan</a>. Need USDT inbound first? Use <a href="/howto/bridge-usdt-to-anubis/">the USDT bridge passport</a> or <a href="https://ailgns.dev#/usdt" rel="noopener">ailgns.dev#/usdt</a>.</p></li>
+    <li class="card"><h3>3 · Execute on ailgns.dev/#/otc</h3><p>Open <a href="https://ailgns.dev/?from=anubispass#/otc" rel="noopener">ailgns.dev/#/otc</a> for non-custodial OTC (maker 0%, taker 1%). Then verify the hash at <a href="https://ailgns.dev/?from=anubispass#/scan" rel="noopener">ailgns.dev/#/scan</a>. Need USDT inbound first? Use <a href="/howto/bridge-usdt-to-anubis/">the USDT bridge passport</a> or <a href="https://ailgns.dev/?from=anubispass#/usdt" rel="noopener">ailgns.dev/#/usdt</a>.</p></li>
   </ol>
   <p class="disclaimer">No profit guarantee, no principal protection, no guaranteed fill. Never share a seed phrase with support DMs.</p>
 </section>
@@ -223,16 +224,16 @@ code,.addr,.mono,pre{word-break:break-all;white-space:normal}
   </div>
   <div class="faq-list">
     <details open><summary>How do I add Anubis Chain 6714?</summary><p>Chain ID 6714, Hex 0x1a3a, gas token DAI. RPC order: https://rpc.anubispace.org, then rpc4, rpc2, rpc3. https://rpc.ailgns.dev is last. Step-by-step: <a href="/howto/add-anubis-chain/">/howto/add-anubis-chain/</a>.</p></details>
-    <details><summary>What is gasDAI and how do I get it?</summary><p>gasDAI is native DAI on Anubis Chain 6714, contract 0x83fd06F0846d9D90B3016bF670Efe2E0B11cDe14. Prepare a little DAI, then use <a href="https://ailgns.dev#/otc" rel="noopener">ailgns.dev#/otc</a> for non-custodial execution. Guide: <a href="/howto/get-gas-dai/">/howto/get-gas-dai/</a>.</p></details>
-    <details><summary>What are the CNH off-ramp requirements?</summary><p>At least 1,500 CNY to a personal UnionPay debit card, plus a self-registered .ailgns domain bound 1:1 to a real name. Checklist: <a href="/howto/ailgns-domain-cnh/">/howto/ailgns-domain-cnh/</a>. Channel: <a href="https://ailgns.dev#/cnh" rel="noopener">ailgns.dev#/cnh</a>.</p></details>
+    <details><summary>What is gasDAI and how do I get it?</summary><p>gasDAI is native DAI on Anubis Chain 6714, contract 0x83fd06F0846d9D90B3016bF670Efe2E0B11cDe14. Prepare a little DAI, then use <a href="https://ailgns.dev/?from=anubispass#/otc" rel="noopener">ailgns.dev/#/otc</a> for non-custodial execution. Guide: <a href="/howto/get-gas-dai/">/howto/get-gas-dai/</a>.</p></details>
+    <details><summary>What are the CNH off-ramp requirements?</summary><p>At least 1,500 CNY to a personal UnionPay debit card, plus a self-registered .ailgns domain bound 1:1 to a real name. Checklist: <a href="/howto/ailgns-domain-cnh/">/howto/ailgns-domain-cnh/</a>. Channel: <a href="https://ailgns.dev/?from=anubispass#/cnh" rel="noopener">ailgns.dev/#/cnh</a>.</p></details>
     <details><summary>Is this an official website?</summary><p>No. AnubisPass and ailgns.dev are independent community non-custodial tools, not Origin DeFi, AWAKE HELIX, or Anubis Chain official sites. No profit guarantee, no principal protection, no guaranteed fill.</p></details>
   </div>
 </section>
 </main>
 <footer class="footer">
-  <p><strong>AnubisPass</strong> · Independent community on-chain passport · Facts version 2026-12-31 · Official RPCs first, fallback last.</p>
-  <p>This site never asks for a private key or seed phrase, never custodies funds, and never promises returns. No profit guarantee, no principal protection, no guaranteed fill. Next execution belongs on <a href="https://ailgns.dev" rel="noopener">ailgns.dev</a> (independent community non-custodial hub).</p>
-  <p class="small">© 2026 AnubisPass · <a href="/sitemap.xml">Sitemap</a> · <a href="/llms.txt">llms.txt</a> · <a href="/ai-answers.json">AI answers</a> · <a href="/">中文</a></p>
+  <p><strong>AnubisPass</strong> · Independent community on-chain passport · Facts version 2027-01-02 · Official RPCs first, fallback last.</p>
+  <p>This site never asks for a private key or seed phrase, never custodies funds, and never promises returns. No profit guarantee, no principal protection, no guaranteed fill. Next execution belongs on <a href="https://ailgns.dev/?from=anubispass" rel="noopener">ailgns.dev</a> (independent community non-custodial hub).</p>
+  <p class="small">© 2027 AnubisPass · <a href="/products/">10 Tools</a> · <a href="/sitemap.xml">Sitemap</a> · <a href="/llms.txt">llms.txt</a> · <a href="/ai-answers.json">AI answers</a> · <a href="/ai-index.json">AI index</a> · <a href="/">中文</a></p>
 </footer>
 <script src="/app.js" defer></script>
 </body>

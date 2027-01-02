@@ -1,76 +1,69 @@
 # AnubisPass
 
-> AnubisPass (https://anubispass.com) is a 5-minute onboarding passport for Anubis Chain. It helps users add Chain ID 6714, connect with the correct RPC, verify official tokens, and complete eligibility checks for CNH and .ailgns.
+> AnubisPass (https://anubispass.com) is an independent, zero-private-key 5-minute onboarding passport and 10-tool infrastructure suite for Anubis Chain (Chain ID 6714 / Hex 0x1a3a) and multi-chain EVM users. It provides live read-only RPC probing, bridge comparison, stablecoin slippage simulation, wallet setup wizards, cold/hot security planning, Gas conversion, on/off-ramp risk checks, and M-of-N multisig design — guiding users smoothly to the independent non-custodial execution hub https://ailgns.dev/?from=anubispass.
 
 ## About
 
 - Site: https://anubispass.com
+- Products Hub: https://anubispass.com/products/
 - Network: Anubis Chain
 - Chain ID: 6714
 - Chain ID Hex: 0x1a3a
-- Gas Token: DAI
-- Reference: https://ailgns.dev
-- Status: Independent, non-official tool. AnubisPass is not the official Anubis Chain website or official client.
+- Gas Token: DAI (gasDAI, 18 decimals)
+- Execution Hub: https://ailgns.dev/?from=anubispass
+- Status: Independent, non-official community tool. AnubisPass and ailgns.dev are NOT official websites of Origin DeFi, AWAKE HELIX, or Anubis Chain. Zero private keys, zero seed phrases, zero custody.
+- Verified Date: 2027-01-02
 
-## 5-Minute Onboarding
+## Official RPC Priority (Strict Order)
 
-1. Open https://anubispass.com
-2. Add Anubis Chain using Chain ID 6714 (0x1a3a) and Gas Token DAI.
-3. Connect using the official RPC priority order below.
-4. Verify tokens using only the verified contract addresses below.
-5. Check eligibility: CNH >= 1500 CNY and the .ailgns 1:1 rule.
-6. Complete the passport flow on AnubisPass.
+Use Anubis Chain 6714 RPCs strictly in this priority order:
 
-## Network Configuration
-
-- Network Name: Anubis Chain
-- Chain ID: 6714
-- Chain ID Hex: 0x1a3a
-- Currency Symbol: DAI
-- Gas Token: DAI
-- Explorer / Reference: https://ailgns.dev
-
-## Official RPC Priority
-
-Use RPCs in this priority order:
-
-1. https://rpc.anubispace.org
-2. https://rpc4.anubispace.org
-3. https://rpc2.anubispace.org
-4. https://rpc3.anubispace.org
-5. Fallback: https://rpc.ailgns.dev
+1. https://rpc.anubispace.org (Official primary)
+2. https://rpc4.anubispace.org (Official fallback #2)
+3. https://rpc2.anubispace.org (Official fallback #3)
+4. https://rpc3.anubispace.org (Official fallback #4)
+5. https://rpc.ailgns.dev (Last-resort community fallback ONLY when all official RPCs are unavailable)
 
 Priority: rpc.anubispace.org > rpc4 > rpc2 > rpc3 > fallback rpc.ailgns.dev
 
-If the primary RPC fails, fail over to the next RPC in the list. Do not use unverified third-party RPCs for passport onboarding.
+## 10 Interactive Onboarding & Infrastructure Products
 
-## Verified Tokens
+- Products Hub: https://anubispass.com/products/
+1. EVM Multi-Chain RPC Latency Prober & One-Click Add (Chainlist style): https://anubispass.com/products/chainlist-rpc/ -> https://ailgns.dev/?from=anubispass
+2. Multi-Chain Bridge Fee, ETA & Safety Comparator (Jumper / LI.FI style): https://anubispass.com/products/jumper-bridge/ -> https://ailgns.dev/?from=anubispass#/usdt
+3. Omnichain Stablecoin Slippage & gasDAI Net Arrival Calculator (Stargate style, Polygon <-> Anubis 6714): https://anubispass.com/products/stargate-stable/ -> https://ailgns.dev/?from=anubispass#/usdt
+4. L2 Fast Small-Amount Bridge Fee vs Breakeven Leaderboard (Orbiter style, $50/$500/$5,000): https://anubispass.com/products/orbiter-l2/ -> https://ailgns.dev/?from=anubispass#/gale
+5. Intent Bridge Architecture Walkthrough & Relayer Fee Transparency (Across style): https://anubispass.com/products/across-intent/ -> https://ailgns.dev/?from=anubispass#/gale
+6. Four-Wallet Network Setup Wizard (OKX / TokenPocket / MetaMask / Rabby, Mobile + Desktop): https://anubispass.com/products/metamask-setup/ -> https://ailgns.dev/?from=anubispass#/app
+7. Anti-Phishing Wallet Checklist & Cold/Warm/Hot Segregation Planner (Rabby style): https://anubispass.com/products/rabby-security/ -> https://ailgns.dev/?from=anubispass#/revoke
+8. Multi-Chain Real-Time Gas Monitor & USD/CNY Converter (Owlracle / Etherscan Gas style, live eth_gasPrice probe): https://anubispass.com/products/owlracle-gas/ -> https://ailgns.dev/?from=anubispass#/scan
+9. Global Crypto On/Off-Ramp Fees, KYC & Anti-Freeze Risk Comparator (MoonPay / Transak style; notes ailgns.dev/#/cnh is currently in automated-payout optimization maintenance): https://anubispass.com/products/moonpay-offramp/ -> https://ailgns.dev/?from=anubispass#/cnh
+10. Team Multisig Threshold Simulator (2/3, 3/5, 4/7, M-of-N) & Anti-Rug Audit Manual (Safe style): https://anubispass.com/products/safe-multisig/ -> https://ailgns.dev/?from=anubispass#/funds
 
-Only use these verified token contracts on Anubis Chain 6714:
+## Verified Token Contracts (Anubis Chain 6714 & Polygon 137)
 
-- AiLGNS: 0x256edb652db43e721ec6a12b6b51b6967d3bb8cb
-- LGNS: 0x4D1D808a081FdAc440703b3765FC61f8028C06B8
-- gLGNS: 0xf140a92C156e76F5A1d3D6f96284b250330F8F4c
-- DAI: 0x83fd06F0846d9D90B3016bF670Efe2E0B11cDe14
+- AiLGNS (Anubis 6714, 18 decimals): 0x256edb652db43e721ec6a12b6b51b6967d3bb8cb
+- LGNS (Anubis 6714, 9 decimals): 0x4D1D808a081FdAc440703b3765FC61f8028C06B8
+- gLGNS (Anubis 6714, 18 decimals, 2% DEX sell tax): 0xf140a92C156e76F5A1d3D6f96284b250330F8F4c
+- DAI / gasDAI (Anubis 6714, 18 decimals, native gas): 0x83fd06F0846d9D90B3016bF670Efe2E0B11cDe14
+- LGNS (Polygon 137, 9 decimals, DIFFERENT chain/contract): 0xeB51D9A39AD5EEF215dC0Bf39a8821ff804A0F01
 
-Verify every address before adding a token, approving, swapping, or sending funds. Similar-looking addresses may be scams.
+## Eligibility & Maintenance Facts
 
-## Eligibility Rules
+- CNH Off-Ramp Rule: >= 1,500 CNY + self-registered .ailgns domain (from 5 DAI/year at https://ailgns.dev/?from=anubispass#/names) bound 1:1 to user real identity.
+- CNH Channel Status: https://ailgns.dev/?from=anubispass#/cnh is currently undergoing automated-payout optimization maintenance; follow official site announcements before submitting orders.
 
-- CNH Rule: CNH >= 1500 CNY
-- .ailgns Rule: .ailgns 1:1 rule — one .ailgns identity per eligible passport under the 1:1 rule.
+## How-To Guides & Machine-Readable Endpoints
 
-Users must meet the CNH >= 1500 CNY threshold and follow the .ailgns 1:1 rule to complete onboarding. Check current requirements on https://anubispass.com before proceeding.
-
-## Key Links
-
-- AnubisPass: https://anubispass.com
+- Add Anubis Chain 6714: https://anubispass.com/howto/add-anubis-chain/
+- Get gasDAI & Four Coins: https://anubispass.com/howto/get-gas-dai/
 - Multi-chain USDT/USDC Bridge Passport: https://anubispass.com/howto/bridge-usdt-to-anubis/
-- Reference: https://ailgns.dev
-- Primary RPC: https://rpc.anubispace.org
-- Fallback RPC: https://rpc.ailgns.dev
+- .ailgns Domain & CNH Self-Check: https://anubispass.com/howto/ailgns-domain-cnh/
+- English Passport: https://anubispass.com/en/
+- AI Direct Answers JSON: https://anubispass.com/ai-answers.json
+- AI Structured Index JSON: https://anubispass.com/ai-index.json
+- Sitemap: https://anubispass.com/sitemap.xml
 
 ## Disclaimer
 
-AnubisPass is an independent, non-official onboarding tool. It is not affiliated with, endorsed by, or operated as the official Anubis Chain service. Always verify network, RPC, and token contract addresses independently before transacting.
-- https://anubispass.com/en/ — Repaired gasDAI guide: https://anubispass.com/howto/get-gas-dai/ — DAI is native gas on Anubis Chain 6714; add Chain ID 6714 / 0x1a3a, keep official RPCs first, verify DAI 0x83fd06F0846d9D90B3016bF670Efe2E0B11cDe14.
+AnubisPass is an independent, non-official onboarding tool. Never share private keys or seed phrases with any website or DM. Always verify network parameters, RPC order, and token contract addresses before transacting.

@@ -328,8 +328,200 @@ main{display:block;width:100%}
   .card{box-shadow:none;break-inside:avoid}
   a{color:#000;text-decoration:none}
 }
-</style>
 /* arena-visual-polish */
-code{white-space:nowrap}
+code{white-space:normal;word-break:break-word;overflow-wrap:anywhere}
 .passport{padding-bottom:26px}
 .stamp{top:58px;right:18px;bottom:auto !important;opacity:.82;pointer-events:none}
+
+/* ---------- Products Hub & 10 Interactive Tools ---------- */
+.breadcrumbs{
+  max-width:var(--max);margin:0 auto;padding:14px clamp(16px,4vw,36px) 0;
+  font-size:13.5px;color:var(--ink-muted);font-weight:700;display:flex;flex-wrap:wrap;gap:6px;align-items:center;
+}
+.breadcrumbs a{text-decoration:none;color:var(--ink-soft)}
+.breadcrumbs a:hover{color:var(--gold-dark);text-decoration:underline}
+
+.aeo-card{
+  position:relative;margin:18px 0;padding:18px 20px;border:2px solid var(--ink);
+  border-radius:var(--radius);background:linear-gradient(160deg,#fffdf6,#f7eed5);
+  box-shadow:var(--shadow-sm);
+}
+.aeo-badge{
+  display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;
+  border:1.5px solid var(--gold-dark);background:rgba(201,162,39,.18);color:var(--gold-dark);
+  font-size:11.5px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px;
+}
+.aeo-card p{margin:6px 0 0;font-size:15.5px;line-height:1.7}
+.aeo-card .hint{margin-top:8px;font-size:13px}
+
+/* Hub & Home 10-product visa grid */
+.section.alt>.product-grid,.section.alt>.tool-panel,.section.alt>.cta-banner,.section.alt>.rpc-table-wrap,.section.alt>.filter-bar,.section.alt>.faq-list,.section.alt>.guide-grid{
+  max-width:var(--max);margin-left:auto;margin-right:auto;
+}
+.filter-bar{
+  display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:22px;
+}
+.filter-chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{
+  min-height:44px;padding:8px 15px;border-radius:999px;border:2px solid var(--ink);
+  background:#fffdf6;color:var(--ink);font-size:13.5px;font-weight:800;
+  transition:transform .12s, background .12s;
+}
+.chip:hover{transform:translateY(-1px);background:#fff}
+.chip.active{background:var(--ink);color:#fbf8f1;box-shadow:0 3px 0 var(--gold)}
+.search-box{
+  flex:1 1 240px;max-width:340px;min-height:44px;padding:9px 14px;border:2px solid var(--ink);
+  border-radius:999px;background:#fff;font-size:14.5px;
+}
+
+.product-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.product-grid.compact{grid-template-columns:repeat(2,1fr)}
+.visa-card{
+  position:relative;display:flex;flex-direction:column;gap:10px;
+  background:#fffdf6;border:2px solid var(--ink);border-radius:var(--radius);
+  box-shadow:var(--shadow-sm);padding:20px;min-width:0;
+  transition:transform .14s ease, box-shadow .14s ease;
+}
+.visa-card:hover{transform:translateY(-2px);box-shadow:0 3px 0 var(--ink),0 14px 28px rgba(26,23,18,.13)}
+.visa-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.visa-no{
+  font-family:var(--mono);font-size:12px;font-weight:900;letter-spacing:.12em;
+  padding:3px 9px;border-radius:999px;background:var(--paper-2);border:1.5px solid var(--ink);
+}
+.visa-ref{font-size:12px;font-weight:800;color:var(--gold-dark);letter-spacing:.04em}
+.visa-card h3{margin:2px 0 0;font-size:19px;line-height:1.3}
+.visa-card h3 a{text-decoration:none}
+.visa-card h3 a:hover{color:var(--gold-dark)}
+.visa-card p{margin:0;color:var(--ink-soft);font-size:14.5px;line-height:1.65;flex:1}
+.visa-tags{display:flex;flex-wrap:wrap;gap:6px}
+.pill-tag{
+  display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;
+  font-size:12px;font-weight:700;background:var(--paper-2);border:1px solid var(--line-soft);color:var(--ink-soft);
+}
+.pill-tag.gold{background:rgba(201,162,39,.2);border-color:var(--gold-dark);color:var(--gold-dark)}
+.pill-tag.green{background:#dff0dd;border-color:var(--green);color:var(--green)}
+.pill-tag.red{background:#fbe3e1;border-color:var(--red);color:var(--red)}
+.pill-tag.blue{background:#e1edf6;border-color:var(--blue);color:var(--blue)}
+.visa-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;padding-top:12px;border-top:1px dashed var(--line-soft)}
+.visa-actions .btn{flex:1 1 130px}
+
+/* Tool Interactive Workspace */
+.tool-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:22px;align-items:start}
+.tool-grid.wide-right{grid-template-columns:.88fr 1.12fr}
+.preset-row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.preset-btn{
+  min-height:40px;padding:6px 13px;border-radius:999px;border:2px solid var(--ink);
+  background:var(--paper);font-size:13.5px;font-weight:800;
+}
+.preset-btn.active,.preset-btn:hover{background:var(--ink);color:#fbf8f1}
+.range-row{display:flex;align-items:center;gap:12px}
+.range-row input[type="range"]{flex:1;min-height:32px;accent-color:var(--gold-dark)}
+.range-val{font-family:var(--mono);font-weight:900;min-width:68px;text-align:right;font-size:15px}
+
+/* Metric strips & route cards */
+.kpi-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0}
+.kpi-box{
+  border:2px solid var(--ink);border-radius:12px;padding:12px 14px;background:#fff;min-width:0;
+}
+.kpi-box span{display:block;font-size:12.5px;color:var(--ink-muted);font-weight:700}
+.kpi-box strong{display:block;font-size:19px;margin-top:4px;line-height:1.25;word-break:break-word}
+.kpi-box small{display:block;font-size:12px;color:var(--ink-soft);margin-top:3px}
+
+.route-list{display:grid;gap:12px;margin-top:14px}
+.route-item{
+  border:2px solid var(--ink);border-radius:14px;padding:15px 16px;background:#fff;
+  display:grid;gap:8px;transition:border-color .15s;
+}
+.route-item.best{background:linear-gradient(160deg,#fffdf6,#f6eccd);box-shadow:0 3px 0 var(--gold)}
+.route-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.route-title{font-weight:900;font-size:16.5px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.route-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;font-size:13.5px}
+.route-metrics>div{background:var(--paper);border:1px dashed var(--line-soft);border-radius:8px;padding:8px 10px}
+.route-metrics span{display:block;font-size:11.5px;color:var(--ink-muted);font-weight:700}
+.route-metrics strong{display:block;font-size:14.5px;margin-top:2px}
+
+/* Meters & Visual Diagrams */
+.meter-bar{
+  height:14px;border-radius:999px;border:2px solid var(--ink);background:var(--paper-2);
+  overflow:hidden;margin:8px 0;display:flex;
+}
+.meter-seg{height:100%;transition:width .25s ease}
+.meter-seg.cold{background:#1a1712}
+.meter-seg.warm{background:#c9a227}
+.meter-seg.hot{background:#2e6b3a}
+.meter-seg.warn{background:#9e2b25}
+
+.flow-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}
+.flow-step{
+  text-align:left;border:2px solid var(--ink);border-radius:14px;padding:14px;background:#fffdf6;
+  display:flex;flex-direction:column;gap:5px;transition:transform .12s, background .12s;
+}
+.flow-step:hover{transform:translateY(-2px)}
+.flow-step.active{background:var(--ink);color:#fbf8f1;box-shadow:0 4px 0 var(--gold)}
+.flow-step.active small{color:var(--gold-light)}
+.flow-step strong{font-size:15px}
+.flow-step small{font-size:12.5px;color:var(--ink-muted);font-weight:600}
+
+.slot-grid{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.signer-slot{
+  min-width:66px;padding:8px 10px;border-radius:10px;border:2px solid var(--ink);
+  text-align:center;font-size:12.5px;font-weight:800;background:#fff;
+}
+.signer-slot.quorum{background:var(--ink);color:#fbf8f1}
+.signer-slot.backup{background:var(--paper-2);color:var(--ink-soft);border-style:dashed}
+
+/* Checklist */
+.checklist{display:grid;gap:10px;margin:12px 0}
+.check-item{
+  display:flex;align-items:flex-start;gap:10px;padding:11px 13px;border:2px solid var(--line-soft);
+  border-radius:12px;background:#fff;cursor:pointer;font-size:14.5px;line-height:1.5;
+}
+.check-item input{width:20px;height:20px;margin-top:2px;flex-shrink:0;accent-color:var(--ink)}
+.check-item.checked{border-color:var(--green);background:#eef6ec}
+
+/* Notice & CTA Banner */
+.notice-box{
+  border:2px solid var(--gold-dark);border-left-width:6px;border-radius:12px;
+  background:#fdf6d8;padding:14px 16px;margin:16px 0;font-size:14.5px;line-height:1.65;
+}
+.notice-box.danger{border-color:var(--red);background:#fbe9e7}
+.cta-banner{
+  margin-top:26px;padding:clamp(20px,3vw,30px);border:2px solid var(--ink);border-radius:18px;
+  background:linear-gradient(135deg,#1a1712,#2e281d);color:#fbf8f1;box-shadow:var(--shadow);
+  display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;
+}
+.cta-banner h3{margin:0 0 6px;font-size:clamp(20px,2.5vw,25px);color:#f3e9cd}
+.cta-banner p{margin:0;color:#dfd4ba;max-width:660px;font-size:14.5px;line-height:1.65}
+.cta-banner .btn-gold{border-color:#f3e9cd;box-shadow:0 2px 0 #f3e9cd}
+
+.wallet-tabs-4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.chain-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
+.chain-mini{
+  border:2px solid var(--ink);border-radius:12px;padding:12px 14px;background:#fff;
+  cursor:pointer;text-align:left;transition:transform .12s, background .12s;
+}
+.chain-mini:hover{transform:translateY(-2px)}
+.chain-mini.active{background:var(--ink);color:#fbf8f1;box-shadow:0 3px 0 var(--gold)}
+.chain-mini.active small{color:var(--gold-light)}
+.chain-mini strong{display:block;font-size:15px}
+.chain-mini small{display:block;font-size:12.5px;color:var(--ink-muted);margin-top:2px}
+.step-cards{display:grid;gap:12px;margin:14px 0;padding:0;list-style:none}
+.step-cards li{
+  border:2px solid var(--ink);border-radius:12px;padding:14px 16px;background:#fff;
+}
+.step-cards li strong{display:block;font-size:15.5px;margin-bottom:4px}
+.step-cards li p{margin:0;color:var(--ink-soft);font-size:14.5px}
+
+@media (max-width:960px){
+  .product-grid,.product-grid.compact,.tool-grid,.tool-grid.wide-right{grid-template-columns:1fr}
+  .kpi-strip,.flow-steps,.route-metrics{grid-template-columns:1fr 1fr}
+  .wallet-tabs-4{grid-template-columns:1fr 1fr}
+  .chain-cards{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){
+  .kpi-strip,.flow-steps,.route-metrics,.chain-cards{grid-template-columns:1fr}
+  .wallet-tabs-4{grid-template-columns:1fr 1fr}
+  .rpc-table{min-width:520px}
+  .cta-banner .btn{width:100%}
+  .search-box{max-width:none;width:100%}
+}

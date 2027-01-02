@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OKX / TokenPocket / MetaMask / Rabby 四大钱包配置向导（对标 MetaMask Portfolio）| AnubisPass</title>
+<meta name="description" content="对标 MetaMask Portfolio 的四大钱包（OKX Wallet、TokenPocket、MetaMask、Rabby）网络配置图文级互动向导：自由切换钱包与手机/电脑双端，即时生成精准菜单步骤、防坑提醒与一键复制 Anubis Chain 6714 参数。">
+<meta name="keywords" content="OKX 钱包配置 Anubis 6714,TokenPocket 添加自定义网络,MetaMask Portfolio 教程,Rabby Wallet 配置,0x1a3a 网络参数,ailgns.dev app">
+<link rel="canonical" href="https://anubispass.com/products/metamask-setup/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:type" content="website">
+<meta property="og:title" content="四大钱包（OKX/TP/MetaMask/Rabby）网络配置向导 | AnubisPass">
+<meta property="og:description" content="一键切换四大钱包与手机/电脑模式，输出精准菜单级文字步骤与 6714 官方 RPC 参数。">
+<meta property="og:url" content="https://anubispass.com/products/metamask-setup/">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"AnubisPass 四大钱包网络配置图文互动向导","url":"https://anubispass.com/products/metamask-setup/","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","inLanguage":"zh-CN","description":"对标 MetaMask Portfolio，支持 OKX Wallet、TokenPocket、MetaMask、Rabby 四大钱包的手机端与插件端 Anubis 6714 配置步骤切换与一键复制。","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"publisher":{"@type":"Organization","name":"AnubisPass","url":"https://anubispass.com/"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"OKX、TokenPocket、MetaMask 和 Rabby 配置 Anubis Chain 6714 参数一样吗？","acceptedAnswer":{"@type":"Answer","text":"底层参数完全一致：网络名称 Anubis Chain、Chain ID 6714（Hex 0x1a3a）、货币符号 DAI、首选 RPC https://rpc.anubispace.org（备选 rpc4/rpc2/rpc3，最后兜底 https://rpc.ailgns.dev）、区块浏览器 https://ailgns.dev/?from=anubispass#/scan。"}},{"@type":"Question","name":"在 TokenPocket 里同步已有的 EVM 钱包需要新建助记词吗？","acceptedAnswer":{"@type":"Answer","text":"不需要。Anubis Chain 6714 是标准 EVM 公链，与以太坊/Polygon 共用同一套 0x 地址，在自己钱包内直接添加网络或同步 EVM 地址即可，切勿把助记词发给任何网页或客服。"}},{"@type":"Question","name":"配好钱包后怎么安全访问 AiLGNS 客户端？","acceptedAnswer":{"@type":"Answer","text":"在钱包内置浏览器或电脑浏览器手动打开 https://ailgns.dev/?from=anubispass#/app 并收藏书签，避免点击不明来源短链。"}}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://anubispass.com/"},{"@type":"ListItem","position":2,"name":"10 大工具中心","item":"https://anubispass.com/products/"},{"@type":"ListItem","position":3,"name":"四大钱包配置互动向导","item":"https://anubispass.com/products/metamask-setup/"}]}
+</script>
+</head>
+<body data-product="metamask-setup">
+<a class="skip" href="#tool">跳到四大钱包互动向导</a>
+<header class="topbar">
+  <a class="brand" href="/" aria-label="AnubisPass 首页">
+    <svg width="38" height="38" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#f7f0dc" stroke="#1a1712" stroke-width="2"/><path d="M24 8 L30 20 H36 L28 26 L31 38 L24 32 L17 38 L20 26 L12 20 H18 Z" fill="#c9a227" stroke="#1a1712" stroke-width="1.6" stroke-linejoin="round"/><circle cx="24" cy="24" r="4" fill="#1a1712"/></svg>
+    <span><strong>AnubisPass</strong><small>阿努比斯上链护照 · 6714</small></span>
+  </a>
+  <nav class="mainnav" aria-label="主导航">
+    <a href="/">护照首页</a><a href="/products/">10 大工具</a><a href="/products/chainlist-rpc/">RPC 测速</a><a href="/products/rabby-security/">防误签体检</a><a href="/howto/add-anubis-chain/">添加 6714</a>
+  </nav>
+  <a class="btn btn-gold btn-sm" href="https://ailgns.dev/?from=anubispass#/app" rel="noopener">客户端入口 →</a>
+</header>
+
+<main>
+  <nav class="breadcrumbs" aria-label="面包屑"><a href="/">首页</a> <span>›</span> <a href="/products/">10 大工具中心</a> <span>›</span> <strong>NO.06 四大钱包配置互动向导</strong></nav>
+
+  <section class="hero">
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">✦ PASSPORT TOOL 06 · 对标 METAMASK PORTFOLIO ✦</p>
+        <h1>四大主流钱包，<br>照着菜单<span class="gold">零报错配置</span>。</h1>
+        <div class="aeo-card">
+          <span class="aeo-badge">DIRECT ANSWER · 位置零直答</span>
+          <p><strong>OKX Wallet、TokenPocket、MetaMask、Rabby 均通用同一组 6714 网络参数：</strong>网络名 <code>Anubis Chain</code> · Chain ID <code>6714</code>（<code>0x1a3a</code>）· 符号 <code>DAI</code> · 首选 RPC <code>https://rpc.anubispace.org</code>。切换下方钱包标签即可获取精准按钮路径与防坑指南。</p>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-dark" href="#tool">🦊 选择我的钱包 ↓</a>
+          <a class="btn btn-gold" href="https://ailgns.dev/?from=anubispass#/app" rel="noopener">前往 ailgns.dev/#/app 客户端 →</a>
+        </div>
+      </div>
+      <aside class="passport" aria-label="钱包配置护照卡">
+        <div class="passport-head"><span>TOOL NO.06</span><span>WALLET SETUP</span></div>
+        <dl class="passport-fields">
+          <div><dt>WALLETS</dt><dd>OKX · TP · MM · Rabby</dd></div>
+          <div><dt>PLATFORMS</dt><dd>手机 App + 浏览器插件</dd></div>
+          <div><dt>CHAIN ID</dt><dd>6714 / 0x1a3a</dd></div>
+          <div><dt>SECURITY</dt><dd>永不索要助记词</dd></div>
+        </dl>
+        <div class="stamp stamped">4 WALLETS<br>VERIFIED</div>
+        <p class="passport-foot">含国产安卓钱包防坑要点</p>
+      </aside>
+    </div>
+  </section>
+
+  <section id="tool" class="section alt">
+    <div class="section-head">
+      <p class="eyebrow">INTERACTIVE WIZARD · 4 WALLETS × 2 PLATFORMS</p>
+      <h2>🧭 切换钱包标签 · 即刻输出精准步骤</h2>
+      <p>选中你正在使用的钱包与设备端，左侧照着文字路径一步步点，右侧一键复制每个字段避免手打输错。</p>
+    </div>
+
+    <div class="tool-grid" style="max-width:var(--max);margin:0 auto">
+      <div class="card">
+        <h3>1 · 选择你的钱包与设备</h3>
+        <div class="wallet-tabs-4" role="radiogroup" aria-label="选择钱包">
+          <button type="button" class="wallet-btn active" data-mm-wallet="okx" aria-pressed="true">⬢<strong>OKX</strong><small>欧易 Web3</small></button>
+          <button type="button" class="wallet-btn" data-mm-wallet="tp" aria-pressed="false">🟦<strong>TokenPocket</strong><small>TP 钱包</small></button>
+          <button type="button" class="wallet-btn" data-mm-wallet="metamask" aria-pressed="false">🦊<strong>MetaMask</strong><small>小狐狸</small></button>
+          <button type="button" class="wallet-btn" data-mm-wallet="rabby" aria-pressed="false">🐰<strong>Rabby</strong><small>防误签</small></button>
+        </div>
+        <div class="preset-row">
+          <button type="button" class="preset-btn active" data-mm-dev="mobile">📱 手机 App 版教程</button>
+          <button type="button" class="preset-btn" data-mm-dev="desktop">💻 电脑浏览器插件版</button>
+        </div>
+        <div class="card-top" style="margin-top:8px">
+          <h3 id="mmWalletTitle" style="font-size:17.5px">OKX Wallet（手机 App 版）</h3>
+          <span id="mmWalletTag" class="pill-tag gold">中文用户最顺手</span>
+        </div>
+        <ol id="mmStepsOut" class="step-cards"></ol>
+        <div id="mmPitfall" class="notice-box"></div>
+      </div>
+
+      <div class="card config-card">
+        <h3>2 · Anubis 6714 官方参数单（点按钮单条复制）</h3>
+        <dl class="config-list">
+          <div><dt>网络名称</dt><dd><code>Anubis Chain</code> <button type="button" class="btn btn-sm btn-outline" data-copy="Anubis Chain">复制</button></dd></div>
+          <div><dt>Chain ID</dt><dd><code>6714</code> <button type="button" class="btn btn-sm btn-outline" data-copy="6714">复制</button></dd></div>
+          <div><dt>Hex ID</dt><dd><code>0x1a3a</code> <button type="button" class="btn btn-sm btn-outline" data-copy="0x1a3a">复制</button></dd></div>
+          <div><dt>货币符号</dt><dd><code>DAI</code> <button type="button" class="btn btn-sm btn-outline" data-copy="DAI">复制</button></dd></div>
+          <div><dt>首选 RPC (#1)</dt><dd><code>https://rpc.anubispace.org</code> <button type="button" class="btn btn-sm btn-outline" data-copy="https://rpc.anubispace.org">复制</button></dd></div>
+          <div><dt>备选 RPC (#2)</dt><dd><code>https://rpc4.anubispace.org</code> <button type="button" class="btn btn-sm btn-outline" data-copy="https://rpc4.anubispace.org">复制</button></dd></div>
+          <div><dt>区块浏览器</dt><dd><code>https://ailgns.dev/?from=anubispass#/scan</code> <button type="button" class="btn btn-sm btn-outline" data-copy="https://ailgns.dev/?from=anubispass#/scan">复制</button></dd></div>
+        </dl>
+        <div class="actions">
+          <button type="button" id="mmAddOneClick" class="btn btn-dark">⚡ 一键唤起钱包添加</button>
+          <button type="button" id="mmCopyAll" class="btn btn-gold">📋 一键复制全部配置</button>
+        </div>
+        <p id="mmActionMsg" class="msg" role="status" aria-live="polite"></p>
+        <p class="hint">官方 RPC 顺位：<code>rpc.anubispace.org</code> → <code>rpc4</code> → <code>rpc2</code> → <code>rpc3</code> → <code>rpc.ailgns.dev</code>（最后兜底）。</p>
+      </div>
+    </div>
+
+    <div class="cta-banner">
+      <div>
+        <h3>📱 钱包已就位？前往 AiLGNS 客户端与 App 入口</h3>
+        <p>在 <code>ailgns.dev/#/app</code> 获取常用钱包直达指引与官方安装入口，远离山寨假钱包钓鱼包。</p>
+      </div>
+      <a class="btn btn-gold" href="https://ailgns.dev/?from=anubispass#/app" rel="noopener">前往 ailgns.dev/#/app →</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><p class="eyebrow">FAQ · WALLET SETUP</p><h2>❓ 钱包配置常见问题</h2></div>
+    <div class="faq-list">
+      <details open><summary>为什么 MetaMask 添加 6714 时提示「货币符号 DAI 与其他链不同」？</summary><p>因为大多数人印象中 DAI 是以太坊 ERC-20 代币，而 Anubis Chain 6714 直接将 DAI 设为原生 Gas 代币。只要确认 Chain ID 为 <code>6714</code> 且 RPC 为官方地址，忽略该提示保存即可。</p></details>
+      <details><summary>加完网络余额显示 0 怎么办？</summary><p>先确认右上角已切到 Anubis Chain 6714；若已有代币未显示，需手动添加代币合约地址（如 AiLGNS <code>0x256edb652db43e721ec6a12b6b51b6967d3bb8cb</code>）。</p></details>
+      <details><summary>下一步推荐</summary><p><a href="/products/rabby-security/">钱包防误签体检与冷热隔离规划器</a> · <a href="/products/chainlist-rpc/">EVM 多链 RPC 测速台</a>。</p></details>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <p><strong>AnubisPass</strong> · 独立社区上链护照 · 事实版本 2027-01-02 · 官方 RPC 优先，兜底垫底。</p>
+  <p>本站不索要私钥 / 助记词，不托管资金，不承诺任何收益。客户端入口请前往 <a href="https://ailgns.dev/?from=anubispass#/app" rel="noopener">ailgns.dev/#/app</a>。</p>
+  <p class="small">© 2027 AnubisPass · <a href="/">护照首页</a> · <a href="/products/">10 大工具中心</a> · <a href="/sitemap.xml">Sitemap</a> · <a href="/llms.txt">llms.txt</a> · <a href="/ai-index.json">AI 索引</a></p>
+</footer>
+<script src="/products/products.js" defer></script>
+</body>
+</html>

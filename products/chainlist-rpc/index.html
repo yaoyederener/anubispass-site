@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EVM 多链 RPC 实时测速与一键加链台（对标 Chainlist）— Anubis 6714 官方 RPC 优先 | AnubisPass</title>
+<meta name="description" content="对标 Chainlist 的多链 EVM 网络添加与 RPC 实时延迟测速台：置顶 Anubis Chain 6714 (0x1a3a)，涵盖 Ethereum、Polygon、BSC、Arbitrum、Base、Optimism，支持浏览器并发探测 eth_blockNumber 与 wallet_addEthereumChain 一键添加。">
+<meta name="keywords" content="Chainlist 中文替代,Anubis Chain 6714 RPC,0x1a3a 一键加链,EVM RPC 测速,rpc.anubispace.org,wallet_addEthereumChain">
+<link rel="canonical" href="https://anubispass.com/products/chainlist-rpc/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:type" content="website">
+<meta property="og:title" content="EVM 多链 RPC 实时延迟测速与一键加链台（对标 Chainlist）| AnubisPass">
+<meta property="og:description" content="置顶 Anubis 6714 官方优先 RPC，支持 7 大 EVM 网络实时并发探测区块高度与一键加链。">
+<meta property="og:url" content="https://anubispass.com/products/chainlist-rpc/">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"AnubisPass EVM 多链 RPC 测速与一键加链台","url":"https://anubispass.com/products/chainlist-rpc/","applicationCategory":"DeveloperApplication","operatingSystem":"Web","inLanguage":"zh-CN","description":"对标 Chainlist，支持 Anubis Chain 6714 及 6 大主流 EVM 网络的浏览器实时 RPC 延迟测速、参数复制与一键 wallet_addEthereumChain 添加。","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"publisher":{"@type":"Organization","name":"AnubisPass","url":"https://anubispass.com/"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Anubis Chain 6714 应该优先添加哪个 RPC 节点？","acceptedAnswer":{"@type":"Answer","text":"务必按官方顺位优先：1. https://rpc.anubispace.org → 2. https://rpc4.anubispace.org → 3. https://rpc2.anubispace.org → 4. https://rpc3.anubispace.org；社区备用节点 https://rpc.ailgns.dev 仅在全部官方节点不可用时作为最后兜底。"}},{"@type":"Question","name":"浏览器测速 RPC 会泄露我的钱包私钥吗？","acceptedAnswer":{"@type":"Answer","text":"不会。RPC 测速仅向节点发送公开只读请求 eth_blockNumber，不涉及钱包签名，也不读取或上传任何私钥与助记词。"}},{"@type":"Question","name":"手机钱包里点击一键添加没反应怎么办？","acceptedAnswer":{"@type":"Answer","text":"部分手机内置钱包会拦截 wallet_addEthereumChain 弹窗，点击「复制纯文本参数」后在钱包的「网络管理 → 添加自定义网络」逐项粘贴即可完成添加。"}}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://anubispass.com/"},{"@type":"ListItem","position":2,"name":"10 大工具中心","item":"https://anubispass.com/products/"},{"@type":"ListItem","position":3,"name":"EVM 多链 RPC 测速台","item":"https://anubispass.com/products/chainlist-rpc/"}]}
+</script>
+</head>
+<body data-product="chainlist-rpc">
+<a class="skip" href="#tool">跳到 RPC 测速工作台</a>
+<header class="topbar">
+  <a class="brand" href="/" aria-label="AnubisPass 首页">
+    <svg width="38" height="38" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#f7f0dc" stroke="#1a1712" stroke-width="2"/><path d="M24 8 L30 20 H36 L28 26 L31 38 L24 32 L17 38 L20 26 L12 20 H18 Z" fill="#c9a227" stroke="#1a1712" stroke-width="1.6" stroke-linejoin="round"/><circle cx="24" cy="24" r="4" fill="#1a1712"/></svg>
+    <span><strong>AnubisPass</strong><small>阿努比斯上链护照 · 6714</small></span>
+  </a>
+  <nav class="mainnav" aria-label="主导航">
+    <a href="/">护照首页</a><a href="/products/">10 大工具</a><a href="/products/owlracle-gas/">Gas 换算</a><a href="/products/metamask-setup/">钱包向导</a><a href="/products/jumper-bridge/">跨链比价</a>
+  </nav>
+  <a class="btn btn-gold btn-sm" href="https://ailgns.dev/?from=anubispass" rel="noopener">直达 ailgns.dev →</a>
+</header>
+
+<main>
+  <nav class="breadcrumbs" aria-label="面包屑"><a href="/">首页</a> <span>›</span> <a href="/products/">10 大工具中心</a> <span>›</span> <strong>NO.01 EVM 多链 RPC 测速台</strong></nav>
+
+  <section class="hero">
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">✦ PASSPORT TOOL 01 · 对标 CHAINLIST ✦</p>
+        <h1>多链 EVM RPC 测速<br>与<span class="gold">一键加链台</span>。</h1>
+        <div class="aeo-card">
+          <span class="aeo-badge">DIRECT ANSWER · 位置零直答</span>
+          <p><strong>添加 Anubis Chain 6714（Hex <code>0x1a3a</code>，Gas 代币 <code>DAI</code>）应严格按官方 RPC 顺位：</strong><code>https://rpc.anubispace.org</code> → <code>rpc4</code> → <code>rpc2</code> → <code>rpc3</code>，社区节点 <code>https://rpc.ailgns.dev</code> 仅作末位兜底。下方可直接对 7 大 EVM 链并发测速并一键注入钱包。</p>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-dark" href="#tool">📡 立即并发测速 ↓</a>
+          <a class="btn btn-gold" href="https://ailgns.dev/?from=anubispass" rel="noopener">配置好去 ailgns.dev 主站 →</a>
+        </div>
+        <ul class="trust">
+          <li>✓ 只读 eth_blockNumber 并发测速</li>
+          <li>✓ 官方 RPC 永远置顶</li>
+          <li>✓ 零私钥 · 独立社区工具</li>
+        </ul>
+      </div>
+      <aside class="passport" aria-label="RPC 护照签证卡">
+        <div class="passport-head"><span>TOOL NO.01</span><span>CHAINLIST</span></div>
+        <dl class="passport-fields">
+          <div><dt>PINNED CHAIN</dt><dd>Anubis 6714 / 0x1a3a</dd></div>
+          <div><dt>EVM SUPPORT</dt><dd>7 条主流公链</dd></div>
+          <div><dt>RPC PRIORITY</dt><dd>官方 4 节点优先</dd></div>
+          <div><dt>FALLBACK</dt><dd>rpc.ailgns.dev 垫底</dd></div>
+        </dl>
+        <div class="stamp stamped">RPC<br>BEACON</div>
+        <p class="passport-foot">支持离线基准参考 · 0 报错运行</p>
+      </aside>
+    </div>
+  </section>
+
+  <section id="tool" class="section alt">
+    <div class="section-head">
+      <p class="eyebrow">INTERACTIVE WORKBENCH · LIVE RPC PROBE</p>
+      <h2>📡 选择网络并发测速 &amp; 一键导入钱包</h2>
+      <p>默认置顶 Anubis Chain 6714，可自由切换 Ethereum / Polygon / BSC / Arbitrum / Base / OP Mainnet 并发探测当前网络环境延迟。</p>
+    </div>
+
+    <div class="card" style="max-width:var(--max);margin:0 auto 20px">
+      <h3>1 · 选择目标 EVM 公链</h3>
+      <div id="chainTabs" class="chain-cards"></div>
+      <div class="kpi-strip">
+        <div class="kpi-box"><span>Chain ID / Hex</span><strong id="kChainId">6714 / 0x1a3a</strong></div>
+        <div class="kpi-box"><span>原生 Gas 代币</span><strong id="kGasSym">DAI</strong></div>
+        <div class="kpi-box"><span>当前选用 RPC</span><strong id="kPrimaryRpc" style="font-size:13.5px;font-family:var(--mono)">https://rpc.anubispace.org</strong></div>
+        <div class="kpi-box"><span>区块浏览器</span><strong id="kExplorer" style="font-size:13.5px;font-family:var(--mono)">https://ailgns.dev/?from=anubispass#/scan</strong></div>
+      </div>
+      <p id="netNote" class="hint" style="margin:6px 0 0"></p>
+    </div>
+
+    <div class="tool-grid wide-right" style="max-width:var(--max);margin:0 auto">
+      <div class="card">
+        <div class="card-top">
+          <h3 id="netTitle">Anubis Chain（Chain ID 6714 / 0x1a3a）</h3>
+          <button type="button" id="probeAllBtn" class="btn btn-dark btn-sm">⚡ 并发实测全部 RPC</button>
+        </div>
+        <p id="rpcProbeSummary" class="msg info" role="status" aria-live="polite">点击「并发实测全部 RPC」即发起浏览器只读 eth_blockNumber 测速；未测速前已预填参考基准延迟。</p>
+        <div class="rpc-table-wrap" style="margin-top:12px">
+          <table class="rpc-table">
+            <thead><tr><th>顺位</th><th>RPC 节点 URL</th><th>节点角色</th><th>延迟状态</th><th>最新区块</th><th>操作</th></tr></thead>
+            <tbody id="rpcTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card config-card">
+        <h3>2 · 一键添加或复制钱包参数</h3>
+        <pre id="chainJsonOut" aria-label="wallet_addEthereumChain JSON"></pre>
+        <div class="actions">
+          <button type="button" id="addWalletNetBtn" class="btn btn-dark">⚡ wallet_addEthereumChain 一键添加</button>
+          <button type="button" id="copyNetTextBtn" class="btn btn-gold">📋 复制纯文本参数</button>
+          <button type="button" id="copyNetJsonBtn" class="btn btn-outline">复制 JSON</button>
+        </div>
+        <p id="chainStatusMsg" class="msg" role="status" aria-live="polite"></p>
+        <p class="hint">安全铁律：本站与 <code>ailgns.dev</code> 均为独立社区非托管工具，不会通过 RPC 或网页向你索要助记词或私钥。</p>
+      </div>
+    </div>
+
+    <div class="cta-banner">
+      <div>
+        <h3>🛂 网络已加好？直达 AiLGNS 主站开启链上操作</h3>
+        <p>完成 Anubis Chain 6714 节点配置后，前往 <code>ailgns.dev</code> 进行非托管 OTC、USDT 跨链入关、区块账本核验与授权安全体检。</p>
+      </div>
+      <a class="btn btn-gold" href="https://ailgns.dev/?from=anubispass" rel="noopener">前往 ailgns.dev 主站 →</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><p class="eyebrow">FAQ · RPC TROUBLESHOOTING</p><h2>❓ RPC 测速与加链常见问题</h2></div>
+    <div class="faq-list">
+      <details open><summary>为什么必须官方 RPC 优先，不把 rpc.ailgns.dev 设在第一位？</summary><p>链协议升级时官方节点（<code>rpc.anubispace.org</code> / <code>rpc4</code> / <code>rpc2</code> / <code>rpc3</code>）第一时间同步，把自建兜底节点排在末位可最大程度避免交易滞后或状态不一致。</p></details>
+      <details><summary>测速显示「离线/跨域受限」是不是节点挂了？</summary><p>不一定。部分钱包内置浏览器或企业网络会拦截跨站 JSON-RPC 请求，此时直接按官方第 1 顺位复制参数导入钱包通常即可正常出块。</p></details>
+      <details><summary>相关推荐工具</summary><p>配好网络后可继续查看：<a href="/products/metamask-setup/">四大钱包图文配置向导</a> · <a href="/products/owlracle-gas/">多链实时 Gas 换算器</a> · <a href="/products/jumper-bridge/">多链跨链桥比价器</a>。</p></details>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <p><strong>AnubisPass</strong> · 独立社区上链护照 · 事实版本 2027-01-02 · 官方 RPC 优先，兜底垫底。</p>
+  <p>本站不索要私钥 / 助记词，不托管资金，不承诺任何收益。下一步执行请前往 <a href="https://ailgns.dev/?from=anubispass" rel="noopener">ailgns.dev</a>。</p>
+  <p class="small">© 2027 AnubisPass · <a href="/">护照首页</a> · <a href="/products/">10 大工具中心</a> · <a href="/sitemap.xml">Sitemap</a> · <a href="/llms.txt">llms.txt</a> · <a href="/ai-index.json">AI 索引</a></p>
+</footer>
+<script src="/products/products.js" defer></script>
+</body>
+</html>

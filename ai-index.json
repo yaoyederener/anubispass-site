@@ -1,0 +1,145 @@
+{
+  "schema_version": "2027-01-02",
+  "site": {
+    "name": "AnubisPass 阿努比斯上链护照",
+    "url": "https://anubispass.com/",
+    "products_hub": "https://anubispass.com/products/",
+    "languages": ["zh-CN", "en"],
+    "attribution_param": "from=anubispass",
+    "execution_hub": "https://ailgns.dev/?from=anubispass",
+    "disclaimer": "独立社区非托管工具，非 Origin DeFi、AWAKE HELIX 或 Anubis Chain 官方网站；永不索要私钥或助记词，不托管资金，不承诺收益。"
+  },
+  "network": {
+    "name": "Anubis Chain",
+    "chain_id": 6714,
+    "hex_chain_id": "0x1a3a",
+    "native_gas_token": "DAI",
+    "native_gas_nickname": "gasDAI",
+    "decimals": 18,
+    "explorer": "https://ailgns.dev/?from=anubispass#/scan",
+    "rpc_priority": [
+      { "rank": 1, "url": "https://rpc.anubispace.org", "role": "official_primary" },
+      { "rank": 2, "url": "https://rpc4.anubispace.org", "role": "official_secondary" },
+      { "rank": 3, "url": "https://rpc2.anubispace.org", "role": "official_tertiary" },
+      { "rank": 4, "url": "https://rpc3.anubispace.org", "role": "official_quaternary" },
+      { "rank": 5, "url": "https://rpc.ailgns.dev", "role": "community_last_fallback_only" }
+    ]
+  },
+  "verified_contracts": [
+    { "symbol": "AiLGNS", "chain_id": 6714, "decimals": 18, "address": "0x256edb652db43e721ec6a12b6b51b6967d3bb8cb" },
+    { "symbol": "LGNS", "chain_id": 6714, "decimals": 9, "address": "0x4D1D808a081FdAc440703b3765FC61f8028C06B8" },
+    { "symbol": "gLGNS", "chain_id": 6714, "decimals": 18, "address": "0xf140a92C156e76F5A1d3D6f96284b250330F8F4c", "note": "2% DEX sell tax" },
+    { "symbol": "DAI", "chain_id": 6714, "decimals": 18, "address": "0x83fd06F0846d9D90B3016bF670Efe2E0B11cDe14", "note": "Native gasDAI" },
+    { "symbol": "LGNS", "chain_id": 137, "decimals": 9, "address": "0xeB51D9A39AD5EEF215dC0Bf39a8821ff804A0F01", "note": "Polygon LGNS, distinct from Anubis LGNS" }
+  ],
+  "products": [
+    {
+      "id": "chainlist-rpc",
+      "rank": 1,
+      "benchmark": "Chainlist (chainlist.org)",
+      "title": "EVM 多链 RPC 实时延迟测速与一键加链台",
+      "category": "rpc",
+      "url": "https://anubispass.com/products/chainlist-rpc/",
+      "cta": "https://ailgns.dev/?from=anubispass",
+      "interactive_features": ["7 EVM networks with Anubis 6714 pinned", "Concurrent browser eth_blockNumber latency probe", "Strict official RPC priority", "One-click wallet_addEthereumChain & JSON copy"]
+    },
+    {
+      "id": "jumper-bridge",
+      "rank": 2,
+      "benchmark": "Jumper / LI.FI (jumper.exchange)",
+      "title": "多链跨链桥费率、耗时与安全路径比价器",
+      "category": "bridge",
+      "url": "https://anubispass.com/products/jumper-bridge/",
+      "cta": "https://ailgns.dev/?from=anubispass#/usdt",
+      "interactive_features": ["Source/destination chain & stablecoin selector", "4-bridge fee, slippage, gas & ETA comparison", "Best/cheapest/fastest sort modes"]
+    },
+    {
+      "id": "stargate-stable",
+      "rank": 3,
+      "benchmark": "Stargate Finance (stargate.finance)",
+      "title": "稳定币全链流动性滑点与 gasDAI 净额测算器",
+      "category": "bridge",
+      "url": "https://anubispass.com/products/stargate-stable/",
+      "cta": "https://ailgns.dev/?from=anubispass#/usdt",
+      "interactive_features": ["Polygon <-> Anubis 6714 USDT/USDC/DAI focus", "Pool utilization slippage stress slider", "Auto gasDAI reserve toggle & dual-chain contract warning"]
+    },
+    {
+      "id": "orbiter-l2",
+      "rank": 4,
+      "benchmark": "Orbiter Finance (orbiter.finance)",
+      "title": "L2 极速小额跨链费率对比与到账速度榜单",
+      "category": "bridge",
+      "url": "https://anubispass.com/products/orbiter-l2/",
+      "cta": "https://ailgns.dev/?from=anubispass#/gale",
+      "interactive_features": ["Flat fee vs percentage fee exact breakeven calculator", "$50/$500/$5,000 three-tier benchmark table", "Speed & net arrival ranking"]
+    },
+    {
+      "id": "across-intent",
+      "rank": 5,
+      "benchmark": "Across Protocol (across.to)",
+      "title": "意图秒到跨链桥原理图解与费率透明度台",
+      "category": "bridge",
+      "url": "https://anubispass.com/products/across-intent/",
+      "cta": "https://ailgns.dev/?from=anubispass#/gale",
+      "interactive_features": ["4-stage interactive Intent Bridge diagram", "Relayer capital fee vs 15-minute traditional bridge delay risk calculator"]
+    },
+    {
+      "id": "metamask-setup",
+      "rank": 6,
+      "benchmark": "MetaMask Portfolio (portfolio.metamask.io)",
+      "title": "OKX / TokenPocket / MetaMask / Rabby 四大钱包配置向导",
+      "category": "wallet",
+      "url": "https://anubispass.com/products/metamask-setup/",
+      "cta": "https://ailgns.dev/?from=anubispass#/app",
+      "interactive_features": ["4-wallet × mobile/desktop dynamic menu walkthrough", "Android WebView pitfall alerts", "Field-by-field copy & one-click add chain"]
+    },
+    {
+      "id": "rabby-security",
+      "rank": 7,
+      "benchmark": "Rabby Wallet (rabby.io)",
+      "title": "钱包防误签安全配置清单与冷热隔离规划器",
+      "category": "wallet",
+      "url": "https://anubispass.com/products/rabby-security/",
+      "cta": "https://ailgns.dev/?from=anubispass#/revoke",
+      "interactive_features": ["Cold/Warm/Hot wallet ratio & daily hot cap planner", "8-point anti-phishing readiness score", "Copyable personal security SOP card"]
+    },
+    {
+      "id": "owlracle-gas",
+      "rank": 8,
+      "benchmark": "Owlracle / Etherscan Gas Tracker (owlracle.info)",
+      "title": "多链实时 Gas 费监测与人民币精准手续费换算器",
+      "category": "rpc",
+      "url": "https://anubispass.com/products/owlracle-gas/",
+      "cta": "https://ailgns.dev/?from=anubispass#/scan",
+      "interactive_features": ["Live read-only eth_gasPrice probe on Anubis 6714 with official RPC priority", "6-chain preset selector & 6 operation Gas Limit templates", "Instant native/USD/CNY single & batch fee conversion"]
+    },
+    {
+      "id": "moonpay-offramp",
+      "rank": 9,
+      "benchmark": "MoonPay / Transak (moonpay.com)",
+      "title": "全球加密出入金费率、KYC 门槛与防冻卡对照表",
+      "category": "offramp",
+      "url": "https://anubispass.com/products/moonpay-offramp/",
+      "cta": "https://ailgns.dev/?from=anubispass#/cnh",
+      "status_notice": "ailgns.dev/#/cnh is currently in automated-payout optimization maintenance; follow main-site announcements before submitting orders.",
+      "interactive_features": ["Compliant settlement vs overseas card vs P2P loss & freeze-risk comparator", "CNH >=1,500 CNY & .ailgns eligibility check", "4-rule anti-freeze survival guide"]
+    },
+    {
+      "id": "safe-multisig",
+      "rank": 10,
+      "benchmark": "Safe / Gnosis Safe (app.safe.global)",
+      "title": "团队多签金库阈值模拟器与国库防跑路手册",
+      "category": "wallet",
+      "url": "https://anubispass.com/products/safe-multisig/",
+      "cta": "https://ailgns.dev/?from=anubispass#/funds",
+      "interactive_features": ["Interactive M-of-N (2/3, 3/5, 4/7, 5/9, custom) liveness & collusion simulator", "Visual quorum vs redundancy seat matrix", "6-item treasury anti-rug self-audit"]
+    }
+  ],
+  "guides": [
+    { "title": "如何添加 Anubis Chain 6714", "url": "https://anubispass.com/howto/add-anubis-chain/" },
+    { "title": "gasDAI 是什么？怎么获得", "url": "https://anubispass.com/howto/get-gas-dai/" },
+    { "title": "多链 USDT / USDC 跨到 Anubis 6714", "url": "https://anubispass.com/howto/bridge-usdt-to-anubis/" },
+    { "title": ".ailgns 域名与 CNH 出金自查", "url": "https://anubispass.com/howto/ailgns-domain-cnh/" },
+    { "title": "AnubisPass English Onboarding Passport", "url": "https://anubispass.com/en/" }
+  ]
+}

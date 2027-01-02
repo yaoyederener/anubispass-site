@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>多链实时 Gas 费监测与人民币精准换算器（对标 Owlracle / Etherscan Gas）| AnubisPass</title>
+<meta name="description" content="对标 Owlracle 与 Etherscan Gas Tracker 的多链实时 Gas 监测与人民币/美元手续费换算器：实时只读探测 Anubis Chain 6714 当前 eth_gasPrice，按 Gas Limit、Gwei 与代币单价精准估算每笔交互成本。">
+<meta name="keywords" content="Owlracle Gas,Etherscan Gas 计算器,Anubis 6714 eth_gasPrice,gasDAI 手续费换算,Gwei 换算人民币,ailgns.dev scan">
+<link rel="canonical" href="https://anubispass.com/products/owlracle-gas/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:type" content="website">
+<meta property="og:title" content="多链实时 Gas 监测与精准手续费换算器（对标 Owlracle）| AnubisPass">
+<meta property="og:description" content="实时只读探测 Anubis 6714 eth_gasPrice，即时换算多链每笔交互的美元与人民币手续费。">
+<meta property="og:url" content="https://anubispass.com/products/owlracle-gas/">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"AnubisPass 多链实时 Gas 监测与精准手续费换算器","url":"https://anubispass.com/products/owlracle-gas/","applicationCategory":"FinanceApplication","operatingSystem":"Web","inLanguage":"zh-CN","description":"对标 Owlracle / Etherscan Gas Tracker，按官方 RPC 顺位实时探测 Anubis 6714 的 eth_gasPrice，并支持多链 Gas Limit + Gwei 换算美元和人民币手续费。","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"publisher":{"@type":"Organization","name":"AnubisPass","url":"https://anubispass.com/"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"链上交易的真实 Gas 手续费怎么算？","acceptedAnswer":{"@type":"Answer","text":"通用 EVM 公式：实际手续费（原生币）= 实际消耗 Gas Units × Gas Price (Gwei) ÷ 1,000,000,000。再乘以原生币美元单价与汇率即可得到人民币成本。"}},{"@type":"Question","name":"Anubis Chain 6714 的 Gas 用什么币支付？一笔大概花多少钱？","acceptedAnswer":{"@type":"Answer","text":"Anubis Chain 6714 使用原生 DAI（gasDAI）支付手续费，1 DAI 锚定约 1 美元。普通转账仅耗少量 DAI，但新手首次上链仍建议准备 1.5–2 DAI 作为多笔交互安全冗余。"}},{"@type":"Question","name":"交易发出后怎么查这笔交易实际扣了多少 Gas？","acceptedAnswer":{"@type":"Answer","text":"复制交易哈希前往自带中文区块账本 https://ailgns.dev/?from=anubispass#/scan 即可查看 Gas Used、Effective Gas Price 与实际扣费明细。"}}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://anubispass.com/"},{"@type":"ListItem","position":2,"name":"10 大工具中心","item":"https://anubispass.com/products/"},{"@type":"ListItem","position":3,"name":"多链实时 Gas 换算器","item":"https://anubispass.com/products/owlracle-gas/"}]}
+</script>
+</head>
+<body data-product="owlracle-gas">
+<a class="skip" href="#tool">跳到实时 Gas 换算器</a>
+<header class="topbar">
+  <a class="brand" href="/" aria-label="AnubisPass 首页">
+    <svg width="38" height="38" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#f7f0dc" stroke="#1a1712" stroke-width="2"/><path d="M24 8 L30 20 H36 L28 26 L31 38 L24 32 L17 38 L20 26 L12 20 H18 Z" fill="#c9a227" stroke="#1a1712" stroke-width="1.6" stroke-linejoin="round"/><circle cx="24" cy="24" r="4" fill="#1a1712"/></svg>
+    <span><strong>AnubisPass</strong><small>阿努比斯上链护照 · 6714</small></span>
+  </a>
+  <nav class="mainnav" aria-label="主导航">
+    <a href="/">护照首页</a><a href="/products/">10 大工具</a><a href="/products/chainlist-rpc/">RPC 测速</a><a href="/products/stargate-stable/">稳定币池</a><a href="/howto/get-gas-dai/">gasDAI</a>
+  </nav>
+  <a class="btn btn-gold btn-sm" href="https://ailgns.dev/?from=anubispass#/scan" rel="noopener">查区块账本 →</a>
+</header>
+
+<main>
+  <nav class="breadcrumbs" aria-label="面包屑"><a href="/">首页</a> <span>›</span> <a href="/products/">10 大工具中心</a> <span>›</span> <strong>NO.08 多链实时 Gas 换算器</strong></nav>
+
+  <section class="hero">
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">✦ PASSPORT TOOL 08 · 对标 OWLRACLE / ETHERSCAN GAS ✦</p>
+        <h1>多链实时 Gas 监测与<br><span class="gold">人民币成本</span>换算器。</h1>
+        <div class="aeo-card">
+          <span class="aeo-badge">DIRECT ANSWER · 位置零直答</span>
+          <p><strong>EVM 手续费公式：<code>费用 = Gas Limit × Gwei ÷ 10⁹ × 原生币单价</code>。</strong>本页按官方优先 RPC 自动只读探测 Anubis Chain 6714 实时 <code>eth_gasPrice</code>，并一键切换 6 大公链与 6 类常见链上操作，直接看清人民币花销。</p>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-dark" href="#tool">⛽ 开始换算手续费 ↓</a>
+          <a class="btn btn-gold" href="https://ailgns.dev/?from=anubispass#/scan" rel="noopener">前往 ailgns.dev/#/scan 查链上账本 →</a>
+        </div>
+      </div>
+      <aside class="passport" aria-label="Gas 监测护照卡">
+        <div class="passport-head"><span>TOOL NO.08</span><span>GAS TRACKER</span></div>
+        <dl class="passport-fields">
+          <div><dt>ANUBIS 6714</dt><dd id="owAnubisLiveVal">正在探测 eth_gasPrice…</dd></div>
+          <div><dt>GAS TOKEN</dt><dd>DAI (18 decimals)</dd></div>
+          <div><dt>FORMULA</dt><dd>Limit × Gwei / 10⁹</dd></div>
+          <div><dt>EXPLORER</dt><dd>ailgns.dev/#/scan</dd></div>
+        </dl>
+        <div class="stamp stamped">LIVE<br>GAS PROBE</div>
+        <p class="passport-foot">只读探测 · 离线自动启用基准值</p>
+      </aside>
+    </div>
+  </section>
+
+  <section id="tool" class="section alt">
+    <div class="section-head">
+      <p class="eyebrow">LIVE PROBE &amp; MULTI-CHAIN CONVERTER</p>
+      <h2>⛽ 选公链 · 选操作 · 秒算 USD / CNY 手续费</h2>
+      <p>点击公链卡片自动载入参考 Gwei 与原生币单价，也可手动微调任意数值；点击「刷新实测」重新探测 Anubis 6714 实时 Gas。</p>
+    </div>
+
+    <div class="card" style="max-width:var(--max);margin:0 auto 20px">
+      <div class="card-top">
+        <h3>1 · 选择公链（Anubis 6714 支持实时探测）</h3>
+        <button type="button" id="owRefreshBtn" class="btn btn-dark btn-sm">🔄 刷新实测 Anubis Gas</button>
+      </div>
+      <p id="owLiveNote" class="msg info" role="status" aria-live="polite">正在初始化…</p>
+      <div class="chain-cards">
+        <button type="button" class="chain-mini active" data-ow-chain="anubis"><strong>Anubis Chain (6714)</strong><small>原生 DAI · 实时探测</small></button>
+        <button type="button" class="chain-mini" data-ow-chain="ethereum"><strong>Ethereum (1)</strong><small>原生 ETH · 参考 14 Gwei</small></button>
+        <button type="button" class="chain-mini" data-ow-chain="polygon"><strong>Polygon PoS (137)</strong><small>原生 POL · 参考 38 Gwei</small></button>
+        <button type="button" class="chain-mini" data-ow-chain="bsc"><strong>BNB Chain (56)</strong><small>原生 BNB · 参考 1.2 Gwei</small></button>
+        <button type="button" class="chain-mini" data-ow-chain="arbitrum"><strong>Arbitrum One (42161)</strong><small>原生 ETH · 参考 0.08 Gwei</small></button>
+        <button type="button" class="chain-mini" data-ow-chain="base"><strong>Base (8453)</strong><small>原生 ETH · 参考 0.04 Gwei</small></button>
+      </div>
+    </div>
+
+    <div class="tool-grid" style="max-width:var(--max);margin:0 auto">
+      <div class="card">
+        <h3>2 · 快捷操作模板 &amp; 自定义参数</h3>
+        <div class="preset-row">
+          <button type="button" class="preset-btn" data-ow-limit="21000">普通转账 (21k)</button>
+          <button type="button" class="preset-btn" data-ow-limit="50000">授权 Approve (50k)</button>
+          <button type="button" class="preset-btn" data-ow-limit="65000">ERC-20 转账 (65k)</button>
+          <button type="button" class="preset-btn" data-ow-limit="180000">DEX Swap (180k)</button>
+          <button type="button" class="preset-btn" data-ow-limit="260000">跨链桥 (260k)</button>
+          <button type="button" class="preset-btn" data-ow-limit="320000">多签执行 (320k)</button>
+        </div>
+        <label class="field"><span>Gas Limit（消耗上限）</span><input id="owLimit" type="number" min="21000" max="10000000" step="1000" value="65000"></label>
+        <label class="field"><span>Gas Price（Gwei）</span><input id="owGwei" type="number" min="0.001" step="0.1" value="5"></label>
+        <label class="field"><span>原生 Gas 代币单价（USD）</span><input id="owPrice" type="number" min="0.001" step="0.1" value="1"></label>
+        <label class="field"><span>美元兑人民币参考汇率（USD/CNY）</span><input id="owFx" type="number" min="1" step="0.01" value="7.25"></label>
+        <label class="field"><span>计划连续交易笔数</span><input id="owCount" type="number" min="1" max="200" step="1" value="5"></label>
+      </div>
+
+      <div class="card result-card">
+        <h3>3 · 即时手续费换算结果</h3>
+        <div class="kpi-strip" style="grid-template-columns:1fr 1fr">
+          <div class="kpi-box"><span>单笔消耗原生币</span><strong id="owNativeOut">—</strong></div>
+          <div class="kpi-box"><span>单笔美元成本（USD）</span><strong id="owUsdOut">—</strong></div>
+          <div class="kpi-box"><span>单笔人民币成本（CNY）</span><strong id="owCnyOut" style="color:var(--green)">—</strong></div>
+          <div class="kpi-box"><span>批量总计手续费</span><strong id="owBatchOut">—</strong></div>
+        </div>
+        <div id="owVerdict" class="verdict good"></div>
+        <p class="hint" style="margin-top:12px">提示：链上拥堵时实际消耗 Gas Price 可能瞬时跳升，以钱包弹窗确认时的实时估算为准；查询真实扣费可去中文账本。</p>
+      </div>
+    </div>
+
+    <div class="cta-banner">
+      <div>
+        <h3>🔎 交易发出后想核对真实 Gas 消耗与区块状态？</h3>
+        <p>直达自带中文区块浏览器 <code>ailgns.dev/#/scan</code>，输入交易哈希或地址即可查明每笔 Anubis 6714 实扣 gasDAI。</p>
+      </div>
+      <a class="btn btn-gold" href="https://ailgns.dev/?from=anubispass#/scan" rel="noopener">打开 ailgns.dev/#/scan 账本 →</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><p class="eyebrow">FAQ · GAS CALCULATION</p><h2>❓ Gas 费常见问题</h2></div>
+    <div class="faq-list">
+      <details open><summary>为什么 Gas Limit 设高了但最终没扣那么多钱？</summary><p>Gas Limit 只是「最多允许烧多少单位」，交易打包成功后，区块链只按实际消耗的 <code>Gas Used</code> 收费，未用完的 Gas 会自动留在你的钱包余额中。</p></details>
+      <details><summary>交易一直 Pending 卡住怎么处理？</summary><p>通常是设定的 Gas Price 低于当前出块基准，或所连 RPC 节点延迟。先按官方顺位切回主 RPC，再用钱包的「加速（Speed Up）」提高 15%–20% Gas Price 覆盖同 Nonce 交易。</p></details>
+      <details><summary>更多工具</summary><p><a href="/products/chainlist-rpc/">EVM 多链 RPC 测速台</a> · <a href="/howto/get-gas-dai/">gasDAI 准备全攻略</a>。</p></details>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <p><strong>AnubisPass</strong> · 独立社区上链护照 · 事实版本 2027-01-02 · 官方 RPC 优先，兜底垫底。</p>
+  <p>本站不索要私钥 / 助记词，不托管资金，不承诺任何收益。查交易请前往 <a href="https://ailgns.dev/?from=anubispass#/scan" rel="noopener">ailgns.dev/#/scan</a>。</p>
+  <p class="small">© 2027 AnubisPass · <a href="/">护照首页</a> · <a href="/products/">10 大工具中心</a> · <a href="/sitemap.xml">Sitemap</a> · <a href="/llms.txt">llms.txt</a> · <a href="/ai-index.json">AI 索引</a></p>
+</footer>
+<script src="/products/products.js" defer></script>
+</body>
+</html>

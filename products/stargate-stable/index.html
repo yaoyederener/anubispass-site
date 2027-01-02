@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>稳定币全链流动性滑点与净额测算器（对标 Stargate）— Polygon ⇄ Anubis 6714 | AnubisPass</title>
+<meta name="description" content="对标 Stargate Finance 的稳定币（USDT/USDC/DAI）全链流动性跨链滑点与到账净额测算器，重点覆盖 Polygon ⇄ Anubis 6714 路线、流动性池利用率滑点预警与原生 gasDAI 预留提醒。">
+<meta name="keywords" content="Stargate 稳定币跨链,Polygon 到 Anubis 6714 USDT,稳定币滑点计算器,gasDAI 预留,USDC DAI 跨链净额,ailgns.dev usdt">
+<link rel="canonical" href="https://anubispass.com/products/stargate-stable/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:type" content="website">
+<meta property="og:title" content="稳定币全链滑点与 gasDAI 净额测算器（对标 Stargate）| AnubisPass">
+<meta property="og:description" content="专测 Polygon ⇄ Anubis 6714 的 USDT/USDC/DAI 跨链滑点、流动性池平衡成本与 gasDAI 预留。">
+<meta property="og:url" content="https://anubispass.com/products/stargate-stable/">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"AnubisPass 稳定币全链滑点与净额测算器","url":"https://anubispass.com/products/stargate-stable/","applicationCategory":"FinanceApplication","operatingSystem":"Web","inLanguage":"zh-CN","description":"对标 Stargate Finance，测算 USDT、USDC、DAI 在 Polygon ⇄ Anubis 6714 等主流路线上的池子利用率滑点、桥费、gasDAI 预留与实际可用净额。","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"publisher":{"@type":"Organization","name":"AnubisPass","url":"https://anubispass.com/"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Polygon 跨 USDT 到 Anubis 6714 为什么容易出现滑点波动？","acceptedAnswer":{"@type":"Answer","text":"全链稳定币流动性池存在池子余额平衡机制：当目标链池子利用率超过 80% 时，单笔大额跨链会触发更高的再平衡滑点。建议大额拆笔，或在流动性充裕时段前往 https://ailgns.dev/?from=anubispass#/usdt 执行。"}},{"@type":"Question","name":"稳定币跨到 Anubis 6714 后为什么要预留 gasDAI？","acceptedAnswer":{"@type":"Answer","text":"Anubis Chain 6714 使用原生 DAI（合约 0x83fd06F0846d9D90B3016bF670Efe2E0B11cDe14）支付 Gas。建议预留 1.5–2 DAI，确保到账后可以顺利转账、兑换或注册 .ailgns 域名。"}},{"@type":"Question","name":"Polygon 上的 LGNS 和 Anubis 上的 LGNS 地址一样吗？","acceptedAnswer":{"@type":"Answer","text":"完全不同。Polygon 137 上 LGNS 合约为 0xeB51D9A39AD5EEF215dC0Bf39a8821ff804A0F01，Anubis 6714 上 LGNS 合约为 0x4D1D808a081FdAc440703b3765FC61f8028C06B8，切勿直接跨链混转。"}}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://anubispass.com/"},{"@type":"ListItem","position":2,"name":"10 大工具中心","item":"https://anubispass.com/products/"},{"@type":"ListItem","position":3,"name":"稳定币全链滑点测算器","item":"https://anubispass.com/products/stargate-stable/"}]}
+</script>
+</head>
+<body data-product="stargate-stable">
+<a class="skip" href="#tool">跳到稳定币滑点测算器</a>
+<header class="topbar">
+  <a class="brand" href="/" aria-label="AnubisPass 首页">
+    <svg width="38" height="38" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#f7f0dc" stroke="#1a1712" stroke-width="2"/><path d="M24 8 L30 20 H36 L28 26 L31 38 L24 32 L17 38 L20 26 L12 20 H18 Z" fill="#c9a227" stroke="#1a1712" stroke-width="1.6" stroke-linejoin="round"/><circle cx="24" cy="24" r="4" fill="#1a1712"/></svg>
+    <span><strong>AnubisPass</strong><small>阿努比斯上链护照 · 6714</small></span>
+  </a>
+  <nav class="mainnav" aria-label="主导航">
+    <a href="/">护照首页</a><a href="/products/">10 大工具</a><a href="/products/jumper-bridge/">跨链比价</a><a href="/products/orbiter-l2/">L2 小额榜</a><a href="/howto/get-gas-dai/">gasDAI 指南</a>
+  </nav>
+  <a class="btn btn-gold btn-sm" href="https://ailgns.dev/?from=anubispass#/usdt" rel="noopener">稳定币跨链 →</a>
+</header>
+
+<main>
+  <nav class="breadcrumbs" aria-label="面包屑"><a href="/">首页</a> <span>›</span> <a href="/products/">10 大工具中心</a> <span>›</span> <strong>NO.03 稳定币全链滑点与净额测算器</strong></nav>
+
+  <section class="hero">
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">✦ PASSPORT TOOL 03 · 对标 STARGATE FINANCE ✦</p>
+        <h1>稳定币全链滑点<br>与 <span class="gold">gasDAI 净额</span>测算。</h1>
+        <div class="aeo-card">
+          <span class="aeo-badge">DIRECT ANSWER · 位置零直答</span>
+          <p><strong>Polygon (137) ⇄ Anubis Chain (6714) 跨转 USDT / USDC / DAI 时，到账净额 = 本金 − 桥池费 − 利用率平衡滑点 − 源链与消息 Gas − gasDAI 预留。</strong>建议开启 <code>1.5–2 DAI</code> 预留，避免到账后钱包 0 Gas 无法操作。</p>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-dark" href="#tool">💧 开始测算到账净额 ↓</a>
+          <a class="btn btn-gold" href="https://ailgns.dev/?from=anubispass#/usdt" rel="noopener">前往 ailgns.dev/#/usdt 跨链 →</a>
+        </div>
+      </div>
+      <aside class="passport" aria-label="稳定币跨链护照卡">
+        <div class="passport-head"><span>TOOL NO.03</span><span>STARGATE</span></div>
+        <dl class="passport-fields">
+          <div><dt>TOP CORRIDOR</dt><dd>Polygon ⇄ Anubis 6714</dd></div>
+          <div><dt>STABLECOINS</dt><dd>USDT · USDC · DAI</dd></div>
+          <div><dt>ANUBIS DAI</dt><dd class="mono">0x83fd…De14</dd></div>
+          <div><dt>GAS BUFFER</dt><dd>建议预留 1.5–2 DAI</dd></div>
+        </dl>
+        <div class="stamp stamped">DELTA<br>SLIPPAGE</div>
+        <p class="passport-foot">含流动性利用率压力滑块模拟</p>
+      </aside>
+    </div>
+  </section>
+
+  <section id="tool" class="section alt">
+    <div class="section-head">
+      <p class="eyebrow">INTERACTIVE SIMULATOR · LIQUIDITY &amp; GASDAI</p>
+      <h2>💧 稳定币滑点与到账净额测算器</h2>
+      <p>拖动「目标池流动性利用率」滑块，实时观察池子充裕（≤60%）与拥挤（&gt;80%）下的滑点变化，并计算预留 gasDAI 后的净可支配金额。</p>
+    </div>
+
+    <div class="tool-grid" style="max-width:var(--max);margin:0 auto">
+      <div class="card">
+        <h3>跨链路线与池子状态模拟</h3>
+        <label class="field"><span>稳定币跨链路线</span>
+          <select id="sgRoute">
+            <option value="poly-anubis" selected>Polygon (137) → Anubis Chain (6714)（主推路线）</option>
+            <option value="anubis-poly">Anubis Chain (6714) → Polygon (137)</option>
+            <option value="bsc-anubis">BNB Smart Chain (56) → Anubis Chain (6714)</option>
+            <option value="arb-anubis">Arbitrum One (42161) → Anubis Chain (6714)</option>
+            <option value="eth-anubis">Ethereum (1) → Anubis Chain (6714)</option>
+          </select>
+        </label>
+        <label class="field"><span>稳定币种</span>
+          <select id="sgToken">
+            <option value="USDT" selected>USDT</option>
+            <option value="USDC">USDC</option>
+            <option value="DAI">DAI</option>
+          </select>
+        </label>
+        <label class="field"><span>计划跨链金额（USD）</span>
+          <input id="sgAmount" type="number" min="10" max="500000" step="10" value="2000">
+        </label>
+        <div class="preset-row">
+          <button type="button" class="preset-btn" data-sg-amt="200">$200</button>
+          <button type="button" class="preset-btn" data-sg-amt="2000">$2,000</button>
+          <button type="button" class="preset-btn" data-sg-amt="10000">$10,000</button>
+          <button type="button" class="preset-btn" data-sg-amt="50000">$50,000</button>
+        </div>
+        <div class="field">
+          <span>目标链流动性池利用率（模拟压力）</span>
+          <div class="range-row">
+            <input id="sgUtil" type="range" min="20" max="95" value="45">
+            <span id="sgUtilVal" class="range-val">45%</span>
+          </div>
+          <small>≤60% 充裕（微滑点） · 61%–80% 温和 · &gt;82% 紧张（建议拆单）</small>
+        </div>
+        <div class="check-row">
+          <label class="switch"><input type="checkbox" id="sgReserveGas" checked><span class="track"></span> 到账自动扣除/预留原生 gasDAI（推荐开启）</label>
+        </div>
+      </div>
+
+      <div class="card result-card">
+        <h3>测算结果与流动性健康度</h3>
+        <div class="kpi-strip" style="grid-template-columns:1fr 1fr">
+          <div class="kpi-box"><span>预计可用净到账</span><strong id="sgNetOut" style="color:var(--green)">—</strong></div>
+          <div class="kpi-box"><span>平衡滑点估算</span><strong id="sgSlipOut">—</strong></div>
+          <div class="kpi-box"><span>总磨损费用（含 Gas）</span><strong id="sgFeeOut">—</strong></div>
+          <div class="kpi-box"><span>Anubis gasDAI 预留</span><strong id="sgGasOut">—</strong></div>
+        </div>
+        <p class="hint" style="margin:6px 0 2px"><strong>流动性池压力条：</strong></p>
+        <div id="sgHealthBar" class="meter-bar"></div>
+        <div id="sgVerdict" class="verdict" style="margin-top:14px">正在计算…</div>
+        <div class="notice-box" style="margin-top:14px">
+          <strong>⚠ 严防双链同名币混转：</strong><br>
+          • Anubis 6714 DAI（gasDAI）：<code>0x83fd06F0846d9D90B3016bF670Efe2E0B11cDe14</code><br>
+          • Anubis 6714 LGNS（9 位）：<code>0x4D1D808a081FdAc440703b3765FC61f8028C06B8</code><br>
+          • Polygon 137 LGNS（9 位）：<code>0xeB51D9A39AD5EEF215dC0Bf39a8821ff804A0F01</code>
+        </div>
+      </div>
+    </div>
+
+    <div class="cta-banner">
+      <div>
+        <h3>💧 测算完毕？直达 AiLGNS 稳定币跨链通道</h3>
+        <p>前往 <code>ailgns.dev/#/usdt</code> 核对实时汇率、接收地址与 gasDAI 到账配置，先发小额测试单验证无误再转大额。</p>
+      </div>
+      <a class="btn btn-gold" href="https://ailgns.dev/?from=anubispass#/usdt" rel="noopener">前往 ailgns.dev/#/usdt →</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><p class="eyebrow">FAQ · STABLECOIN BRIDGE</p><h2>❓ 稳定币跨链常见问题</h2></div>
+    <div class="faq-list">
+      <details open><summary>USDT、USDC 和 DAI 哪种跨链磨损最小？</summary><p>通常同一流动性深度下三者协议费接近；若跨入 Anubis Chain 6714，目标链原生 Gas 为 DAI，提前备好或通过跨链顺带获取少量 DAI 最省心。</p></details>
+      <details><summary>大额跨链（如 ≥$30,000）怎么控制滑点？</summary><p>可拆分为 2–3 笔并在目标链流动性池充裕时执行，同时避免在链上剧烈波动或主网 Gas 飙升时段操作。</p></details>
+      <details><summary>延伸工具</summary><p><a href="/products/jumper-bridge/">4 路径跨链桥综合比价器</a> · <a href="/products/owlracle-gas/">多链实时 Gas 换算器</a> · <a href="/howto/bridge-usdt-to-anubis/">USDT 跨链入关清单</a>。</p></details>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <p><strong>AnubisPass</strong> · 独立社区上链护照 · 事实版本 2027-01-02 · 官方 RPC 优先，兜底垫底。</p>
+  <p>本站不索要私钥 / 助记词，不托管资金，不承诺任何收益。稳定币跨链执行请前往 <a href="https://ailgns.dev/?from=anubispass#/usdt" rel="noopener">ailgns.dev/#/usdt</a>。</p>
+  <p class="small">© 2027 AnubisPass · <a href="/">护照首页</a> · <a href="/products/">10 大工具中心</a> · <a href="/sitemap.xml">Sitemap</a> · <a href="/llms.txt">llms.txt</a> · <a href="/ai-index.json">AI 索引</a></p>
+</footer>
+<script src="/products/products.js" defer></script>
+</body>
+</html>
